@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WHAT THE PET?</title>
+<meta name="claude:search" content="WHAT THE PET? 手機瀏覽器上的荒謬電子寵物遊戲。記錄喝水、看遠方、起身、吃飯、休息，寵物會去冒險找線索卡、實現願望，14 天內進化兩次，也能冷凍或做成料理。黑色粗線條塗鴉風，類似電子雞。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main id="app">
+ <div id="home">
+  <div class="sc" id="sc"><svg id="scene" viewBox="0 0 390 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="寵物所在的場景"></svg>
+   <div class="tag" id="tag"><h1 id="nm"></h1><span id="where"></span></div>
+   <button class="news" id="news"></button>
+   <div class="toast" id="toast" role="status"></div></div>
+  <p class="say" id="say" aria-live="polite">正在找牠。</p>
+  <div id="ctl"><div class="care" id="care"></div><div class="lock" id="lock"></div>
+  <div class="wish" id="wish"></div></div>
+  <div class="wv" id="wv"></div>
+ </div>
+ <div id="page" hidden></div>
+ <nav id="nav"></nav>
+ <div id="dark" class="dark" role="dialog" aria-modal="true" aria-label="看遠方"></div>
+ <div id="modal" class="modal" role="dialog" aria-modal="true"></div>
+</main>
+<script src="pet-art.js"></script><script src="props.js"></script><script src="scenes.js"></script><script src="dishes.js"></script><script src="cards.js"></script><script src="data.js"></script><script src="engine.js"></script><script src="app.js"></script>
+</body></html>
