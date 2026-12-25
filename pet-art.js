@@ -7,11 +7,12 @@ const SPECIES={
  candy:{belly:[130, 176],name:'棉花糖',color:'#ff9ec2',eye:[130,132],gap:17,top:[128,70],L:[70,140],R:[190,138],bottom:196,mid:[130,140],stick:1},
  dog:{belly:[130, 188],name:'狗',color:'#d99a5b',eye:[130,122],gap:20,top:[130,84],L:[75,150],R:[186,150],bottom:198,mid:[130,150],legs:1},
  cat:{belly:[130, 182],name:'貓',color:'#93a4d8',eye:[130,126],gap:19,top:[130,84],L:[76,152],R:[184,152],bottom:200,mid:[130,150],legs:1},
- jelly:{belly:[160, 98],name:'水母',color:'#8fd3ff',eye:[130,124],gap:18,top:[130,66],L:[70,126],R:[190,126],bottom:162,mid:[130,120]},
+ jelly:{belly:[130, 88],name:'水母',color:'#8fd3ff',eye:[130,124],gap:18,top:[130,66],L:[70,126],R:[190,126],bottom:162,mid:[130,120]},
  potato:{belly:[138, 178],name:'馬鈴薯',color:'#e0b766',eye:[124,122],gap:15,top:[134,74],L:[80,150],R:[184,140],bottom:202,mid:[130,145],legs:1},
  toast:{belly:[150, 176],name:'吐司',color:'#f6c98a',eye:[130,132],gap:20,top:[130,76],L:[76,150],R:[184,150],bottom:196,mid:[130,146],legs:1},
  sock:{belly:[112, 168],name:'襪子',color:'#ff6b57',eye:[116,122],gap:14,top:[116,62],L:[84,120],R:[196,176],bottom:204,mid:[120,140]},
- cactus:{belly:[130, 172],name:'仙人掌',color:'#6fc276',eye:[130,118],gap:14,top:[130,62],L:[98,130],R:[162,130],bottom:192,mid:[130,130]}
+ cactus:{belly:[130, 172],name:'仙人掌',color:'#6fc276',eye:[130,118],gap:14,top:[130,62],L:[98,130],R:[162,130],bottom:192,mid:[130,130]},
+ goblin:{belly:[130, 190],name:'哥布林',color:'#8fbf4d',eye:[130,110],gap:22,top:[130,76],L:[86,170],R:[174,170],bottom:204,mid:[130,148],legs:1}
 };
 // 第一次進化 16 種：mods=[[模組,強度]]。第二次進化 24 種在 FORMS2，from=由哪些第一次型態延伸
 const BABY={name:'一團',color:'#fff',eye:[130,176],gap:13,top:[130,142],L:[92,186],R:[168,186],bottom:212,mid:[130,184],belly:[130,204],legs:0};
@@ -33,7 +34,7 @@ const MICRO={
  clock:{p:'belly',t:'肚子上多了時鐘。永遠是下午 3 點。'},barcode:{p:'belly',t:'出現條碼。掃出來是「特價」。'},socket:{p:'belly',t:'長出插座。你的手機好像在看牠。'},mail:{p:'belly',t:'長出投信口。已經收到三張帳單。'},
  arrow:{p:'side',t:'身上插了一支箭。牠說不痛，是裝飾。'},windkey:{p:'side',t:'背後長出發條。請不要轉太多圈。'},tag:{p:'side',t:'長出價標。被劃掉三次了。'},fishtail:{p:'side',t:'長出魚尾巴。牠不會游泳，也不打算學。'},
  mint:{p:'top',only:'candy',t:'頭上插了薄荷葉。突然變成 180 元。'},tie2:{p:'side',only:'dog',t:'長出第二條尾巴。兩條的意見不同。'},yarn:{p:'side',only:'cat',t:'身上纏了毛線。牠說是毛線先動手的。'},goldfish:{p:'belly',only:'jelly',t:'體內住進一條金魚。房租面議。'},burn:{p:'belly',only:'toast',t:'烤出一張臉。比牠自己的臉有精神。'},
- sprinkle:{p:'skin',only:'candy',t:'長出彩色糖珠。會掉。'},bell:{p:'belly',only:'dog',t:'長出鈴鐺。牠嚇到自己三次。'},bone:{p:'top',only:'dog',t:'頭上長出骨頭。牠搆不到。'},fishbone:{p:'mouth',only:'cat',t:'嘴邊多了魚骨。家裡沒有魚。'},bulb:{p:'belly',only:'jelly',t:'體內出現燈泡。電費正常。'},fries:{p:'top',only:'potato',t:'頭上長出薯條。牠不願意討論。'},butter:{p:'top',only:'toast',t:'頭頂出現奶油。正在慢慢滑落。'},toe:{p:'belly',only:'sock',t:'破了一個洞，露出一根腳趾。不是你的。'},flower:{p:'top',only:'cactus',t:'開花了。牠要求大家保持距離。'},balloon:{p:'side',only:'cactus',t:'牠得到一顆氣球。氣氛很緊張。'}};
+ sprinkle:{p:'skin',only:'candy',t:'長出彩色糖珠。會掉。'},bell:{p:'belly',only:'dog',t:'長出鈴鐺。牠嚇到自己三次。'},bone:{p:'top',only:'dog',t:'頭上長出骨頭。牠搆不到。'},fishbone:{p:'mouth',only:'cat',t:'嘴邊多了魚骨。家裡沒有魚。'},bulb:{p:'belly',only:'jelly',t:'體內出現燈泡。電費正常。'},fries:{p:'top',only:'potato',t:'頭上長出薯條。牠不願意討論。'},butter:{p:'top',only:'toast',t:'頭頂出現奶油。正在慢慢滑落。'},toe:{p:'belly',only:'sock',t:'破了一個洞，露出一根腳趾。不是你的。'},flower:{p:'top',only:'cactus',t:'開花了。牠要求大家保持距離。'},sack:{p:'side',only:'goblin',t:'背上多了一個麻袋。裡面在動。'},plate:{p:'belly',only:'goblin',t:'掛上了 36 號門牌。36 號現在沒有門牌。'},nosering:{p:'mouth',only:'goblin',t:'戴上鼻環。是你鑰匙圈上少的那一個。'},balloon:{p:'side',only:'cactus',t:'牠得到一顆氣球。氣氛很緊張。'}};
 
 const kit=(sd,line=6,frame=0)=>{
  const n=(k,a)=>(hash(sd+k)-.5)*2*a+(hash(frame+'b'+k)-.5)*1.3;
@@ -55,9 +56,12 @@ const hue=(hex,d)=>{if(!d)return hex;let[r,g,b]=[1,3,5].map(i=>parseInt(hex.subs
 function draw({species='candy',baby=0,seed='1',mods=[],mem=[],memL=0,rdy=0,micro=[],line=6,frame=0,color,eyes,tint=0,sx:SX=1,sy:SY=1}={}){
  const S=baby?BABY:SPECIES[species],col=hue(color||SPECIES[species].color,tint),sd=String(seed);
  const {n,jit,curve,ell,shape,ln,dot,box,poly}=kit(sd,line,frame);
- const txt=(x,y,s,t,c)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="900" text-anchor="middle" fill="${c}">${t}</text>`;let late0='';const g0=S.gap,mY0=S.eye[1]+(species==='dog'?39:21);
+ const txt=(x,y,s,t,c)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="900" text-anchor="middle" fill="${c}">${t}</text>`;let late0='';const g0=S.gap,mY0=S.eye[1]+(species==='dog'?39:species==='goblin'?43:21);
  const [ex,ey]=S.eye,[tx,ty]=S.top,[lx,ly]=S.L,[rx,ry]=S.R,[mx,my]=S.mid,bot=S.bottom;
  let back='',front='',inner='',body='';const M=m=>mods.some(v=>v[0]===m),L=m=>(mods.find(v=>v[0]===m)||[0,0])[1];
+ const bb=!baby&&species==='jelly'?204:bot,bx=!baby&&species==='sock'?140:mx,bw=!baby&&species==='sock'?1.2:1,based=['bin','sofa','ghost','plant','robot'].some(M);
+ // 上班族：襯衫畫在身體裡面，領口才不會浮在臉上
+ const [tieX,tieY,tieZ]={candy:[130,167,.72],dog:[130,177,.7],cat:[130,164,.9],jelly:[130,154,.8],potato:[128,162,.95],toast:[130,166,.8],sock:[115,160,.95],cactus:[130,157,.85],goblin:[130,171,.8]}[species],shirt=M('office')&&!['jelly','sock','goblin'].includes(species);
  const has=m=>micro.includes(m);
 
  const G=S.belly||[mx+4,bot-24];let top='',face0='',late='';
@@ -73,12 +77,13 @@ function draw({species='candy',baby=0,seed='1',mods=[],mem=[],memL=0,rdy=0,micro
  if(has('patch'))inner+=`<path d="${curve(jit('pt',ell(ex+S.gap+3,ey,20,22),3),true)}" fill="#fff" />`;
 
  if(M('star')){for(let i=0;i<9;i++)inner+=dot('sr'+i,mx-54+hash(sd+'ax'+i)*108,my-50+hash(sd+'ay'+i)*96,2.5+hash(sd+'az'+i)*2.5,'#fff');}
+ if(shirt)inner+=`<path d="M0 ${tieY+1}Q130 ${tieY+9} 260 ${tieY+1}V260H0Z" fill="#fff" stroke="${INK}" stroke-width="${line*.75}"/>`;
  // 腳
- if(S.legs&&!['bin','sofa','ghost','plant','robot'].some(M))back+=[-24,24].map((o,i)=>ln('lg'+i,[[mx+o,bot-8],[mx+o+(i?1:-1)*2,bot+16],[mx+o+(i?12:-12),bot+19]])).join('');
+ if(S.legs&&!based)back+=[-24,24].map((o,i)=>ln('lg'+i,[[mx+o,bot-8],[mx+o+(i?1:-1)*2,bot+16],[mx+o+(i?12:-12),bot+19]])).join('');
 
  if(baby){species='baby';body=shape('b',[[130,140],[156,146],[172,170],[176,196],[160,211],[130,214],[100,211],[84,196],[88,170],[104,146]],col,{a:5,inner});late+=ln('bq',[[104,204],[116,208]],line*.7)}
  if(species==='candy'){
-  back+=shape('stk',[[124,185],[137,185],[136,244],[125,244]],'#fff',{a:1.4});
+  if(!based)back+=shape('stk',[[124,185],[137,185],[136,244],[125,244]],'#fff',{a:1.4});
   const p=[],B=7;for(let i=0;i<B;i++){const k=n('cr'+i,4);for(const[u,r]of[[0,55],[.13,65+k],[.36,73+k],[.64,73+k],[.87,65+k]]){const t=(i+u)/B*6.2832+.3;p.push([130+Math.cos(t)*r,136+Math.sin(t)*r*.94])}}
   body=shape('b',p,col,{a:1,inner:inner+ln('sw',[[84,164],[98,172],[108,164]],line*.75)+ln('sw2',[[152,92],[164,96],[168,108]],line*.75)});
  }
@@ -104,9 +109,32 @@ function draw({species='candy',baby=0,seed='1',mods=[],mem=[],memL=0,rdy=0,micro
  if(species==='cactus'){
   back+=shape('a1',[[104,152],[74,152],[62,134],[64,104],[78,102],[84,130],[104,132]],col,{a:1.6})+shape('a2',[[156,136],[176,134],[182,108],[194,104],[202,118],[196,146],[180,158],[156,158]],col,{a:1.6});
   body=shape('b',[[130,60],[154,72],[164,104],[164,160],[162,200],[130,204],[98,200],[96,160],[96,104],[106,72]],col,{a:2,inner:inner+[[110,92],[150,94],[108,164],[130,176],[152,160],[130,82]].map((p,i)=>ln('sp'+i,[p,[p[0],p[1]+8]],line*.6)).join('')});
-  if(!M('bin')&&!M('sofa')&&!M('robot'))front+=shape('pot',[[88,190],[130,193],[172,190],[166,216],[158,240],[130,242],[102,240],[94,216]],'#e2703a',{a:1.6});
+  if(!M('bin')&&!M('sofa')&&!M('robot')&&!M('ghost'))front+=shape('pot',[[88,190],[130,193],[172,190],[166,216],[158,240],[130,242],[102,240],[94,216]],'#e2703a',{a:1.6});
  }
 
+ // 哥布林：大耳朵、長鼻子、一顆牙，披著一塊破布
+ if(species==='goblin'){
+  for(const q of[-1,1]){const X=x=>130+q*x;back+=shape('er'+q,[[X(46),92],[X(80),70],[X(118),60],[X(101),98],[X(78),124],[X(50),134]],col,{a:1.6})+shape('ei'+q,[[X(60),100],[X(82),82],[X(101),74],[X(88),98],[X(72),113]],'#e58f8a',{w:.01,a:1,off:0})}
+  body=shape('b',[[130,74],[168,82],[190,110],[184,142],[162,166],[172,186],[168,205],[130,208],[92,205],[88,186],[98,166],[76,142],[70,110],[92,82]],col,{a:2,inner:inner+[[90,98],[170,96],[96,142]].map((p,i)=>dot('wt'+i,p[0],p[1],3.4,'rgba(23,19,15,.3)')).join('')});
+  const rag='#b39a6b',dk='rgba(23,19,15,.4)',threads=(k,q)=>q.map((p,i)=>ln(k+i,[[p[0],p[1]],[p[0]+p[2],p[1]+p[3]]],line*.45,dk,.8)).join('');
+  const cy=y=>y<190?y:190+(y-190)*(M('ghost')?.75:based?.35:1),Cp=p=>p.map(([x,y])=>[x,cy(y)]);
+  front+=poly('cp',Cp([[129,169],[97,158],[79,178],[60,214],[73,210],[79,226],[90,211],[100,223],[107,203],[119,184]]),rag,{a:1.6,inner:threads('ct',[[90,170,-8,20],[78,196,-3,9],[108,178,-6,14]])})
+   +poly('cq',Cp([[131,169],[163,158],[181,178],[201,209],[189,209],[184,228],[172,212],[162,221],[154,202],[141,184]]),rag,{a:1.6,inner:threads('cu',[[168,170,8,18],[152,180,4,10],[184,196,3,8]])+dot('ch',173,cy(197),5.5,'#5d4a2a')});
+  if(!M('robot'))front+=`<g transform="rotate(-10 92 190)">`+box('pc',83,cy(188)-6,19,17,'#d9694a',{w:line*.55,off:2,a:.8})+'</g>'+[[80,-1],[98,-4]].map((p,i)=>ln('pq'+i,[[p[0],cy(188)+p[1]],[p[0]+8,cy(188)+p[1]-1]],line*.45,'#fff',.4)).join('');
+  if(!M('office'))front+=ln('kn1',[[130,172],[121,186]],line*.75)+ln('kn2',[[131,172],[141,185]],line*.75)+shape('kn',ell(130,171,7,6),'#e8d9b0',{w:line*.6,a:.5,off:2});
+  if(has('plate'))front+=box('pl',100,188,60,27,'#2f5bff',{w:line*.8})+txt(130,208,18,'36 號','#fff');
+  front+=shape('no',[[123,110],[137,110],[150,132],[139,142],[125,137]],'#6f9d36',{w:line*.85,a:1.2});
+  if(!M('king2'))late+=shape('tt',[[139,152],[149,152],[144,140]],'#fff',{w:line*.6,a:.4,off:0});
+  if(has('nosering'))late+=shape('nr',ell(143,146,7),'#ffd21f',{w:line*.6,a:.3,off:0});
+  if(has('sack'))back+=shape('sk',[[178,150],[200,136],[226,146],[244,178],[238,212],[200,218],[176,206]],'#a5794a',{a:2})+ln('sk2',[[194,152],[218,154]],line*.8)+shape('sk3',[[200,136],[206,118],[220,124],[216,138]],'#bfe9ff',{w:line*.8,a:1});
+ }
+
+ if(M('ghost')){body+=front;front='';const T={candy:[66,194,150],dog:[72,188,168],cat:[72,188,168],potato:[78,181,166],toast:[79,182,186],sock:[85,199,178],cactus:[97,163,160],goblin:[89,171,188]}[species];
+  if(T){const[x0,x1,y0]=T,w=x1-x0,N=w<90?2:3,P=[[x0,y0],[x1,y0],[x1+2,bot+8]];for(let i=0;i<N;i++){P.push([x1-w*(i+.3)/N,bot+25]);if(i<N-1)P.push([x1-w*(i+.85)/N,bot+7])}P.push([x0-2,bot+10]);
+   const d='M'+P[0]+'L'+P[1]+curve([P[1],...jit('gw',P.slice(2),1.4),P[0]],false).replace(/^M[^C]*/,''),d0=body.match(/<path d="([^"]+)"/)[1],st=`fill="none" stroke="${INK}" stroke-width="${line}" stroke-linejoin="round"/>`;
+   const out=q=>`<path d="${q}" fill="none" stroke="${INK}" stroke-width="${line*1.7}" stroke-linejoin="round"/>`;
+   const cut=body.indexOf(`<path d="${d0}" ${st}`),len=`<path d="${d0}" ${st}`.length;
+   body=out(d0)+out(d+'Z')+body.slice(0,cut)+`${species==='sock'?`<linearGradient id="g${++uid}" gradientUnits="userSpaceOnUse" x1="0" x2="260" y1="0" y2="0"><stop offset=".665" stop-color="${col}"/><stop offset=".665" stop-color="#fff"/></linearGradient>`:''}<path d="${d}Z" fill="${species==='toast'?'#c47a35':species==='sock'?`url(#g${uid})`:col}"/>`+body.slice(cut+len)}}
  // 進化型態
  let head='',cover='';
  for(const [form,level] of mods){
@@ -122,7 +150,7 @@ function draw({species='candy',baby=0,seed='1',mods=[],mem=[],memL=0,rdy=0,micro
   if(level>1)front+=shroom('m3',lx+7,ly+4,.95,-66)+shroom('m4',tx+36,ty+20,.75,26)+shroom('m5',tx-40,ty+22,.65,-34)+shroom('m6',mx+38,bot-2,.6,12);
  }
  if(form==='bin'){
-  for(const s of[-1,1])back+=shape('wl'+s,ell(mx+s*38,bot+16,18),'#4b4f5c',{a:.9})+dot('wd'+s,mx+s*38+1,bot+17,5,'#fff');
+  for(const s of[-1,1])back+=shape('wl'+s,ell(bx+s*38*bw,bb+16,18),'#4b4f5c',{a:.9})+dot('wd'+s,bx+s*38*bw+1,bb+17,5,'#fff');
   head+=shape('ld',[[tx-54,ty+14],[tx-48,ty-3],[tx,ty-13],[tx+48,ty-3],[tx+54,ty+14],[tx,ty+18]],'#2f9e6e',{a:1.6})+ln('hd',[[tx-14,ty-12],[tx-11,ty-25],[tx+11,ty-25],[tx+14,ty-12]]);
   if(level>1){head+=shape('sr',[[tx+24,ty-9],[tx+25,ty-28],[tx+34,ty-34],[tx+43,ty-27],[tx+44,ty-5]],'#ff4a3d',{a:.8,off:3});
    for(const[i,x,y]of[[0,34,92],[1,216,82]])front+=ln('nt'+i,[[x,y],[x,y-27],[x+14,y-21]],line*.9)+dot('nd'+i,x-5,y,7);
@@ -135,26 +163,28 @@ function draw({species='candy',baby=0,seed='1',mods=[],mem=[],memL=0,rdy=0,micro
    head+=shape('ct',[[tx-24,ty+8],[tx-21,ty-7],[tx+21,ty-7],[tx+24,ty+8]],'#ff9ec2',{w:line*.8,a:1})}
  }
  if(form==='muscle'){
-  const k=level>1?1.28:1;for(const s of[-1,1]){const X=s<0?lx+6:rx-6,Y=s<0?ly:ry;const q=(x,y)=>[X+s*x*k,Y+y*k];
-   back+=shape('ar'+s,[q(-14,8),q(10,-14),q(24,-26),q(20,-58),q(34,-62),q(44,-30),q(40,2),q(18,20),q(-10,24)],col)+ln('bc'+s,[q(8,0),q(20,-9),q(31,-2)],line*.8);
-   head+=shape('fi'+s,ell(X+s*27*k,Y-64*k,13*k),col,{a:1.4})}
-  if(level>1){const X=lx+6-27*k,Y=ly-64*k;head+=ln('db',[[X-30,Y],[X+30,Y]],line*1.3)+shape('d1',[[X-42,Y-20],[X-27,Y-20],[X-27,Y+20],[X-42,Y+20]],'#4b4f5c',{a:1})+shape('d2',[[X+27,Y-20],[X+42,Y-20],[X+42,Y+20],[X+27,Y+20]],'#4b4f5c',{a:1})}
-  if(species!=='jelly'&&species!=='dog')front+=ln('ab',[[mx,bot-34],[mx,bot-14]],line*.7)+ln('ac',[[mx-14,bot-24],[mx+14,bot-24]],line*.7);
+  const gb=species==='goblin',k=level>1?(gb?1.16:1.28):1,FX=gb?98:27,FY=gb?-34:-64;for(const s of[-1,1]){const X=gb?mx+s*2:s<0?lx+6:rx-6,Y=gb?178:s<0?ly:ry;const q=(x,y)=>gb?[mx+s*(40+(x-40)*k),178+y*k]:[X+s*x*k,Y+y*k];
+   // 哥布林的手臂往外舉，避開耳朵和臉
+   if(gb)back+=shape('ar'+s,[q(38,-10),q(58,-14),q(76,-8),q(82,-34),q(96,-36),q(104,-10),q(98,12),q(76,20),q(40,14)],col)+ln('bc'+s,[q(58,4),q(72,-2),q(84,3)],line*.8);
+   else back+=shape('ar'+s,[q(-14,8),q(10,-14),q(24,-26),q(20,-58),q(34,-62),q(44,-30),q(40,2),q(18,20),q(-10,24)],col)+ln('bc'+s,[q(8,0),q(20,-9),q(31,-2)],line*.8);
+   const[hx,hy]=gb?q(90,-40):[X+s*27*k,Y-64*k];head+=shape('fi'+s,ell(hx,hy,13*k),col,{a:1.4})}
+  if(level>1){const X=gb?mx-40-50*k:lx+6-27*k,Y=gb?178-40*k:ly-64*k;head+=ln('db',[[X-30,Y],[X+30,Y]],line*1.3)+shape('d1',[[X-42,Y-20],[X-27,Y-20],[X-27,Y+20],[X-42,Y+20]],'#4b4f5c',{a:1})+shape('d2',[[X+27,Y-20],[X+42,Y-20],[X+42,Y+20],[X+27,Y+20]],'#4b4f5c',{a:1})}
+  if(!['jelly','dog','goblin'].includes(species)&&!M('office')){const x=species==='sock'?114:mx,y=bot-(species==='sock'?46:36);front+=ln('ab',[[x,y],[x,y+27]],line*.55,INK,.6)+[0,1].map(i=>[-1,1].map(s=>ln('ac'+i+s,[[x+s*4,y+7+i*12],[x+s*9,y+10+i*12],[x+s*15,y+6+i*12]],line*.5,INK,.4)).join('')).join('')}
  }
 
  const flame=(k,x,y,s,c='#ff7a1f',c2='#ffe24a')=>`<g transform="translate(${x} ${y}) scale(${s})">`+shape(k,[[0,14],[-17,6],[-19,-12],[-9,-24],[-6,-12],[2,-40],[13,-18],[17,-24],[19,-4],[14,10]],c,{w:line/s*.85,a:1.4,off:3})+shape(k+'i',[[0,10],[-7,2],[-3,-10],[2,-16],[8,-4],[6,7]],c2,{w:.01,a:.6,off:0})+'</g>';
- if(form==='ghost'){front+=shape('gw',[[mx-52,bot-18],[mx-48,bot+16],[mx-32,bot+4],[mx-14,bot+22],[mx+4,bot+5],[mx+20,bot+20],[mx+38,bot+2],[mx+50,bot-16],[mx,bot-6]],col,{a:1.6});
+ if(form==='ghost'){
   if(level>1)front+=flame('g1',34,96,.8,'#7ff0ff','#fff')+flame('g2',226,72,.65,'#7ff0ff','#fff')+flame('g3',232,186,.9,'#7ff0ff','#fff')+[34,232].map((x,i)=>dot('g4'+i,x-4,(i?182:92),2.4)+dot('g5'+i,x+4,(i?182:92),2.4)).join('');}
- if(form==='robot'){front+=box('rp',mx-50,bot-52,34,28,'#c5ccd9',{w:line*.8})+[[-44,-46],[-22,-46],[-44,-30],[-22,-30]].map((p,i)=>dot('rq'+i,mx+p[0],bot+p[1],2.2)).join('')+box('r1',lx-10,ly-13,15,24,'#8b93a5',{w:line*.8})+box('r2',rx-5,ry-13,15,24,'#8b93a5',{w:line*.8});
-  back+=shape('tr',[[mx-58,bot-2],[mx+58,bot-2],[mx+70,bot+14],[mx+58,bot+30],[mx-58,bot+30],[mx-70,bot+14]],'#4b4f5c',{a:1})+[-40,-13,14,41].map((o,i)=>dot('tw'+i,mx+o,bot+15,8,'#c5ccd9')).join('');
+ if(form==='robot'){const[ax,ay]={candy:[142,160],dog:[146,170],cat:[146,166],jelly:[138,82],potato:[134,166],toast:[142,166],sock:[112,170],cactus:[128,160],goblin:[150,75]}[species];front+=box('rp',ax,ay,30,24,'#c5ccd9',{w:line*.7})+[[5,5],[25,5],[5,19],[25,19]].map((p,i)=>dot('rq'+i,ax+p[0],ay+p[1],2)).join('')+box('r1',lx-10,ly-13,15,24,'#8b93a5',{w:line*.8})+box('r2',rx-5,ry-13,15,24,'#8b93a5',{w:line*.8});
+  back+=shape('tr',[[bx-58*bw,bb-2],[bx+58*bw,bb-2],[bx+70*bw,bb+14],[bx+58*bw,bb+30],[bx-58*bw,bb+30],[bx-70*bw,bb+14]],'#4b4f5c',{a:1})+[-40,-13,14,41].map((o,i)=>dot('tw'+i,bx+o*bw,bb+15,8,'#c5ccd9')).join('');
   head+=ln('ra',[[tx-22,ty+8],[tx-22,ty-20]],line*.8)+dot('rb',tx-22,ty-24,7,'#e8452f');
   if(level>1)for(const s of[-1,1]){const X=s<0?lx-8:rx+8,Y=s<0?ly:ry;back+=ln('rc'+s,[[X,Y],[X+s*24,Y+4],[X+s*28,Y-24]],line*1.5,'#4b4f5c')+ln('rd'+s,[[X+s*16,Y-46],[X+s*14,Y-30],[X+s*28,Y-22],[X+s*42,Y-30],[X+s*40,Y-46]],line*1.4)}
   if(level>1)head+=box('rs',tx+2,ty-26,40,28,'#2b2f3a',{w:line*.8,off:0})+txt(tx+22,ty-6,14,'404','#7ff0ff')}
- if(form==='plant'){if(species!=='cactus')front+=shape('pp',[[mx-50,bot-12],[mx,bot-8],[mx+50,bot-12],[mx+45,bot+8],[mx+36,bot+38],[mx,bot+41],[mx-36,bot+38],[mx-45,bot+8]],'#e2703a',{a:1.4});
+ if(form==='plant'){if(species!=='cactus')front+=shape('pp',[[-54,-14],[0,-9],[54,-14],[48,8],[38,38],[0,41],[-38,38],[-48,8]].map(([x,y])=>[bx+x*bw,bb+y]),'#e2703a',{a:1.4});
   const leaf=(k,x,y,r,z=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${z})">`+shape(k,[[0,0],[-13,-16],[-9,-40],[0,-52],[9,-40],[13,-16]],'#59b947',{a:1.2,w:line/z*.85})+ln(k+'v',[[0,-8],[0,-34]],line*.5)+'</g>';
   back+=leaf('l1',lx+8,ly,-58)+leaf('l2',rx-8,ry,58)+leaf('l3',lx+12,ly+26,-86,.9)+leaf('l4',rx-12,ry+26,86,.9);
   if(level>1){back+=leaf('l5',lx+10,ly-26,-34,1.1)+leaf('l6',rx-10,ry-26,34,1.1);front+=[[lx-6,ly+18],[rx+4,ry-6],[mx+34,bot-26]].map(([x,y],i)=>shape('to'+i,ell(x,y,13),'#e8452f',{w:line*.8,a:1})+ln('tp'+i,[[x-6,y-12],[x,y-9],[x+6,y-13]],line*.7,'#2f7d3a')).join('')}}
- if(form==='office'){const y=species==='dog'?ey+56:ey+34;late0+=poly('oc',[[ex-26,y-6],[ex-5,y+2],[ex-19,y+14]],'#fff',{w:line*.7})+poly('od',[[ex+26,y-6],[ex+5,y+2],[ex+19,y+14]],'#fff',{w:line*.7})+poly('oe',[[ex-5,y],[ex+5,y],[ex+9,y+32],[ex,y+42],[ex-9,y+32]],'#2f5bff',{w:line*.7});
+ if(form==='office'){const tie=`<g transform="translate(${tieX} ${tieY}) scale(${tieZ})">`+poly('oe',[[-5,2],[5,2],[9,31],[0,41],[-9,31]],'#2f5bff',{w:line*.7/tieZ})+poly('oc',[[-26,-6],[-4,3],[-18,15]],'#fff',{w:line*.7/tieZ})+poly('od',[[26,-6],[4,3],[18,15]],'#fff',{w:line*.7/tieZ})+poly('of',[[-6,-1],[6,-1],[4,8],[-4,8]],'#2f5bff',{w:line*.6/tieZ,off:0})+'</g>';if(species==='goblin')front+=tie;else late0+=tie;
   if(level>1)front+=box('ob',rx+2,bot-26,46,36,'#7a4d2b')+ln('oh',[[rx+16,bot-26],[rx+18,bot-37],[rx+32,bot-37],[rx+34,bot-26]],line*.9)+[0,1,2,3].map(i=>box('op'+i,lx-46+(i%2)*4,bot-4-i*11,46,11,'#fff',{w:line*.6,off:0})).join('')+box('om',lx-36,bot-58,20,21,'#e8452f',{w:line*.7})+ln('on',[[lx-26,bot-64],[lx-22,bot-72],[lx-28,bot-80]],line*.5,'#8b93a5')}
  if(form==='star'){const rg=(k,a,rx2,ry2,c)=>[`<path d="M${mx-rx2} ${my} A${rx2} ${ry2} 0 0 1 ${mx+rx2} ${my}" transform="rotate(${a} ${mx} ${my})" fill="none" stroke="${INK}" stroke-width="${line*2.4}"/><path d="M${mx-rx2} ${my} A${rx2} ${ry2} 0 0 1 ${mx+rx2} ${my}" transform="rotate(${a} ${mx} ${my})" fill="none" stroke="${c}" stroke-width="${line*1.1}"/>`,`<path d="M${mx+rx2} ${my} A${rx2} ${ry2} 0 0 1 ${mx-rx2} ${my}" transform="rotate(${a} ${mx} ${my})" fill="none" stroke="${INK}" stroke-width="${line*2.4}"/><path d="M${mx+rx2} ${my} A${rx2} ${ry2} 0 0 1 ${mx-rx2} ${my}" transform="rotate(${a} ${mx} ${my})" fill="none" stroke="${c}" stroke-width="${line*1.1}"/>`];
   const q=rg('a',-14,94,34,'#ffe24a');back+=q[0];front+=q[1];if(level>1){const w=rg('b',22,104,28,'#ff9ec2');back+=w[0];front+=w[1];front+=shape('pn',ell(36,92,17),'#7fc4ff',{a:1})+dot('p1',31,91,2.4)+dot('p2',41,91,2.4)+shape('pm',ell(228,84,12),'#ff7a3d',{a:1})+dot('p3',225,83,2)+dot('p4',232,83,2)}}
@@ -167,7 +197,7 @@ function draw({species='candy',baby=0,seed='1',mods=[],mem=[],memL=0,rdy=0,micro
  if(form==='frozen'){const T0=Math.max(ty-22,24);cover+=`<g opacity=".5">${poly('ic',[[lx-22,T0+8],[mx,T0-6],[rx+20,T0+6],[rx+26,bot+16],[mx,bot+26],[lx-26,bot+18]],'#a8e2ff',{w:line,off:0})}</g>`+ln('i1',[[lx-6,T0+40],[lx+16,T0+18]],line*1.2,'#fff')+ln('i2',[[lx-6,T0+62],[lx+30,T0+24]],line*.9,'#fff')+ln('i3',[[rx+10,bot-24],[rx-6,bot-6]],line,'#fff');
   if(level>1){cover+=shape('sn',[[lx-28,T0+14],[lx-12,T0-10],[mx-24,T0-20],[mx+10,T0-14],[rx,T0-20],[rx+28,T0+10],[rx+4,T0+18],[mx,T0+10],[lx+10,T0+20]],'#fff',{a:2,off:0})+`<g transform="translate(${rx+38} ${bot+4})">`+shape('pg',ell(0,-14,19,27),'#2b2f3a',{off:3,a:1})+shape('ph',ell(1,-9,11,18),'#fff',{w:.01,off:0,a:.6})+dot('pi',-5,-28,2.6,'#fff')+dot('pj',6,-28,2.6,'#fff')+poly('pk',[[-4,-24],[6,-24],[1,-17]],'#ff9d2e',{w:2,off:0})+'</g>'}}
  if(form==='king'){const o=M('bin')?-26:0;head+=poly('kc',[[tx-30,ty+10+o],[tx-34,ty-24+o],[tx-15,ty-8+o],[tx,ty-32+o],[tx+15,ty-8+o],[tx+34,ty-24+o],[tx+30,ty+10+o]],'#ffd21f')+[-18,0,18].map((v,i)=>dot('kd'+i,tx+v,ty+1+o,4,['#e8452f','#2f5bff','#36b37e'][i])).join('');
-  if(level>1){back=shape('kp',[[tx-20,ty+30],[tx+20,ty+30],[rx+18,ry+10],[rx+34,bot+24],[mx,bot+16],[lx-34,bot+24],[lx-18,ly+10]],'#c8102e',{a:2})+back;front+=ln('ks',[[lx-22,bot+18],[lx-14,ly-34]],line*1.7,'#c98a00')+shape('kt',ell(lx-14,ly-46,13),'#ff6fae',{a:1})+[0,1,2,3,4].map(i=>dot('ku'+i,mx-40+i*20,bot+20,6,'#fff')).join('')}}
+  if(level>1){back=shape('kp',[[tx-20,ty+30],[tx+20,ty+30],[rx+18,ry+10],[rx+34,bot+24],[mx,bot+16],[lx-34,bot+24],[lx-18,ly+10]],'#c8102e',{a:2})+[0,1,2,3,4,5,6].map(i=>dot('ku'+i,lx-20+(rx-lx+40)*i/6,bot+20-(i%6?3:0),6,'#fff')).join('')+back;front+=ln('ks',[[lx-22,bot+18],[lx-14,ly-34]],line*1.7,'#c98a00')+shape('kt',ell(lx-14,ly-46,13),'#ff6fae',{a:1})}}
  if(form==='lamp'){back=`<path d="M${tx-40} ${ty} L${tx-112} ${bot+30} L${tx+112} ${bot+30} L${tx+40} ${ty}Z" fill="#fff3a0" opacity="${level>1?.75:.55}"/>`+back;
   head+=poly('lh',[[tx-26,ty-34],[tx+26,ty-34],[tx+50,ty+16],[tx-50,ty+16]],level>1?'#ff9d6b':'#ffe98a')+ln('lp',[[tx+34,ty+18],[tx+36,ty+42]],line*.55)+dot('lq',tx+36,ty+45,5,'#e8452f');
   if(level>1){const moth=(k,x,y)=>shape(k,[[x,y],[x-15,y-14],[x-18,y+2],[x-6,y+8],[x,y+4],[x+6,y+8],[x+18,y+2],[x+15,y-14]],'#d9c9a8',{w:line*.65,a:1,off:2})+dot(k+'a',x-9,y-3,2.4)+dot(k+'b',x+9,y-3,2.4);front+=moth('o1',40,78)+moth('o2',224,58)+moth('o3',228,136)}}
@@ -180,7 +210,7 @@ function draw({species='candy',baby=0,seed='1',mods=[],mem=[],memL=0,rdy=0,micro
   if(E==='shut'){face+=ln('ez'+s,[[x-9,y],[x,y+5],[x+9,y]],line*.85,INK,.6);continue}
   if(E==='wide')face+=shape('ew'+s,ell(x,y,r+4.5),'#fff',{w:line*.75,a:.8})+dot('ep'+s,x+2,y+1,3.8);
   if(E==='lid')face+=dot('ey'+s,x,y+1,r)+`<path d="M${x-10} ${y-9}h20v7h-20z" fill="${col}"/>`+ln('el'+s,[[x-10,y-1.5],[x+10,y-1.5]],line*.8,INK,.8)}
- const mY=ey+(species==='dog'?39:21),MO=Math.floor(hash(sd+'mo')*4);
+ const mY=ey+(species==='dog'?39:species==='goblin'?43:21),MO=Math.floor(hash(sd+'mo')*4);
  face+=species==='dog'?ln('mo',[[122,mY-2],[130,mY-8],[138,mY-2]],line*.75,INK,.8):MO===0?ln('mo',[[ex-9,mY],[ex+10,mY+1]],line*.85,INK,1):MO===1?ln('mo',[[ex-11,mY],[ex-5,mY+5],[ex,mY],[ex+6,mY+5],[ex+11,mY]],line*.75,INK,.6):MO===2?shape('mo',ell(ex,mY+3,5,6.5),'#a3223a',{w:line*.75,a:.5}):ln('mo',[[ex-9,mY+4],[ex,mY],[ex+10,mY+3]],line*.85,INK,1);
  if(has('brow'))face+=ln('br',[[ex+g-12,ey-19],[ex+g+1,ey-25],[ex+g+13,ey-17]],line*1.35);
  if(has('bags'))for(const s of[-1,1])face0+=dot('bg'+s,ex+s*g,ey+7,12,'rgba(60,30,90,.45)');
