@@ -14,6 +14,7 @@ const SPECIES={
  cactus:{belly:[130, 172],name:'仙人掌',color:'#6fc276',eye:[130,118],gap:14,top:[130,62],L:[98,130],R:[162,130],bottom:192,mid:[130,130]}
 };
 // 第一次進化 16 種：mods=[[模組,強度]]。第二次進化 24 種在 FORMS2，from=由哪些第一次型態延伸
+const BABY={name:'一團',color:'#fff',eye:[130,176],gap:13,top:[130,142],L:[92,186],R:[168,186],bottom:212,mid:[130,184],belly:[130,204],legs:0};
 const FORMS={wet:'潮濕的',shroom:'被香菇寄宿的',bin:'可回收的',sofa:'沙發同化的',muscle:'過度健身的',ghost:'半透明的',robot:'機械化的',plant:'盆栽化的',office:'上班族化的',star:'有引力的',shell:'背著房子的',spicy:'中辣的',multi:'分裂中的',frozen:'結凍的',king:'過度尊貴的',lamp:'會發光的'};
 const FORMS2={wet2:{n:'自帶天氣的',m:[['wet',2]],from:['wet']},shroom2:{n:'香菇住戶大會',m:[['shroom',2]],from:['shroom']},bin2:{n:'準時收運的',m:[['bin',2]],from:['bin']},sofa2:{n:'與沙發無法區分的',m:[['sofa',2]],from:['sofa']},muscle2:{n:'啞鈴長在身上的',m:[['muscle',2]],from:['muscle']},ghost2:{n:'已經不在的',m:[['ghost',2]],from:['ghost']},robot2:{n:'保固過期的',m:[['robot',2]],from:['robot']},plant2:{n:'可以採收的',m:[['plant',2]],from:['plant']},office2:{n:'永遠在開會的',m:[['office',2]],from:['office']},star2:{n:'自成星系的',m:[['star',2]],from:['star']},shell2:{n:'附管理費的',m:[['shell',2]],from:['shell']},spicy2:{n:'地獄辣的',m:[['spicy',2]],from:['spicy']},multi2:{n:'人數不詳的',m:[['multi',2]],from:['multi']},frozen2:{n:'有企鵝作證的',m:[['frozen',2]],from:['frozen']},king2:{n:'已登基的',m:[['king',2]],from:['king']},lamp2:{n:'蛾類之友',m:[['lamp',2]],from:['lamp']},
  mold:{n:'發霉客廳型',m:[['sofa',1],['shroom',1]],from:['sofa','shroom']},spring:{n:'自製火鍋型',m:[['wet',1],['spicy',1]],from:['wet','spicy']},trash:{n:'垃圾王',m:[['bin',1],['king',1]],from:['bin','king']},kpi:{n:'績效怪獸型',m:[['muscle',1],['office',2]],from:['muscle','office']},night:{n:'夜間照明型',m:[['ghost',1],['lamp',1]],from:['ghost','lamp']},smart:{n:'智慧盆栽型',m:[['plant',1],['robot',1]],from:['plant','robot']},orbit:{n:'移動星球型',m:[['shell',1],['star',1]],from:['shell','star']},cold:{n:'冷處理型',m:[['office',2],['frozen',1]],from:['office','frozen','multi']}};
@@ -25,6 +26,13 @@ const MICRO={
  tooth:{p:'mouth',t:'長出一顆牙。牠尚未決定要拿來做什麼。'},tongue:{p:'mouth',t:'舌頭收不回去了。牠說這樣比較透氣。'},mustache:{p:'mouth',t:'長出鬍子。說話突然變慢。'},snot:{p:'mouth',t:'流鼻涕。牠堅稱是裝飾。'},cheek:{p:'mouth',t:'臉頰變紅。牠否認。'},
  window:{p:'belly',t:'肚子上多了一扇窗。裡面有人開燈。'},zipper:{p:'belly',t:'長出拉鍊。請勿拉開。'},tattoo:{p:'belly',t:'出現刺青。內容是牠自己。'},faucet:{p:'belly',t:'長出水龍頭。轉開是溫的。請不要轉開。'},keyhole:{p:'belly',t:'出現鑰匙孔。晚上會漏光。'},
  wings:{p:'side',t:'長出翅膀。尺寸不足以離職。'},plug:{p:'side',t:'尾巴變成插頭。牠在找插座。'},devil:{p:'side',t:'長出惡魔尾巴。行為沒有改變。'},bandage:{p:'side',t:'貼了一塊 OK 繃。傷口不在牠身上。'},hand:{p:'side',t:'長出一隻手。一直在比一個手勢。'},
+ scales:{p:'skin',t:'長出鱗片。摸起來像在摸一張發票。'},stars:{p:'skin',t:'身上多了星星。拿放大鏡看是貼紙。'},bruise:{p:'skin',t:'長出瘀青。形狀是一個箭頭，指向冰箱。'},
+ candle:{p:'top',t:'頭上長出蠟燭。每天都是牠的生日。'},bow:{p:'top',t:'長出蝴蝶結。牠說是頭髮。'},nest:{p:'top',t:'頭上被築了巢。裡面有一顆蛋，不是牠的。'},umb:{p:'top',t:'長出一把小傘。像飲料裡的那種。'},lid:{p:'top',t:'頭上長出鍋蓋。牠說這只是預防。'},
+ glasses:{p:'eye',t:'長出紅藍眼鏡。牠終於看到立體的你。'},tear:{p:'eye',t:'眼角長出一滴淚。乾不掉，也沒有原因。'},eyepatch:{p:'eye',t:'長出眼罩。底下的眼睛完全正常。'},
+ straw:{p:'mouth',t:'嘴邊長出吸管。另一頭不知道插在哪裡。'},fangs:{p:'mouth',t:'長出兩顆獠牙。只用來開信。'},whistle:{p:'mouth',t:'長出哨子。每次呼吸都像犯規。'},
+ clock:{p:'belly',t:'肚子上多了時鐘。永遠是下午 3 點。'},barcode:{p:'belly',t:'出現條碼。掃出來是「特價」。'},socket:{p:'belly',t:'長出插座。你的手機好像在看牠。'},mail:{p:'belly',t:'長出投信口。已經收到三張帳單。'},
+ arrow:{p:'side',t:'身上插了一支箭。牠說不痛，是裝飾。'},windkey:{p:'side',t:'背後長出發條。請不要轉太多圈。'},tag:{p:'side',t:'長出價標。被劃掉三次了。'},fishtail:{p:'side',t:'長出魚尾巴。牠不會游泳，也不打算學。'},
+ mint:{p:'top',only:'candy',t:'頭上插了薄荷葉。突然變成 180 元。'},tie2:{p:'side',only:'dog',t:'長出第二條尾巴。兩條的意見不同。'},yarn:{p:'side',only:'cat',t:'身上纏了毛線。牠說是毛線先動手的。'},goldfish:{p:'belly',only:'jelly',t:'體內住進一條金魚。房租面議。'},burn:{p:'belly',only:'toast',t:'烤出一張臉。比牠自己的臉有精神。'},
  sprinkle:{p:'skin',only:'candy',t:'長出彩色糖珠。會掉。'},bell:{p:'belly',only:'dog',t:'長出鈴鐺。牠嚇到自己三次。'},bone:{p:'top',only:'dog',t:'頭上長出骨頭。牠搆不到。'},fishbone:{p:'mouth',only:'cat',t:'嘴邊多了魚骨。家裡沒有魚。'},bulb:{p:'belly',only:'jelly',t:'體內出現燈泡。電費正常。'},fries:{p:'top',only:'potato',t:'頭上長出薯條。牠不願意討論。'},butter:{p:'top',only:'toast',t:'頭頂出現奶油。正在慢慢滑落。'},toe:{p:'belly',only:'sock',t:'破了一個洞，露出一根腳趾。不是你的。'},flower:{p:'top',only:'cactus',t:'開花了。牠要求大家保持距離。'},balloon:{p:'side',only:'cactus',t:'牠得到一顆氣球。氣氛很緊張。'}};
 
 const kit=(sd,line=6,frame=0)=>{
@@ -44,8 +52,8 @@ const kit=(sd,line=6,frame=0)=>{
  return{n,jit,curve,ell,shape,ln,dot,box,poly,f};
 };
 const hue=(hex,d)=>{if(!d)return hex;let[r,g,b]=[1,3,5].map(i=>parseInt(hex.substr(i,2),16)/255);const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,c=M-m,s=c?c/(1-Math.abs(2*l-1)):0;let h=c?(M===r?((g-b)/c+6)%6:M===g?(b-r)/c+2:(r-g)/c+4)*60:0;h=(h+d+360)%360;const k=n=>(n+h/30)%12,A=s*Math.min(l,1-l),q=n=>Math.round(255*(l-A*Math.max(-1,Math.min(k(n)-3,9-k(n),1)))).toString(16).padStart(2,'0');return'#'+q(0)+q(8)+q(4)};
-function draw({species='candy',seed='1',mods=[],mem=[],memL=0,micro=[],line=6,frame=0,color,eyes,tint=0,sx:SX=1,sy:SY=1}={}){
- const S=SPECIES[species],col=hue(color||S.color,tint),sd=String(seed);
+function draw({species='candy',baby=0,seed='1',mods=[],mem=[],memL=0,rdy=0,micro=[],line=6,frame=0,color,eyes,tint=0,sx:SX=1,sy:SY=1}={}){
+ const S=baby?BABY:SPECIES[species],col=hue(color||SPECIES[species].color,tint),sd=String(seed);
  const {n,jit,curve,ell,shape,ln,dot,box,poly}=kit(sd,line,frame);
  const txt=(x,y,s,t,c)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="900" text-anchor="middle" fill="${c}">${t}</text>`;let late0='';const g0=S.gap,mY0=S.eye[1]+(species==='dog'?39:21);
  const [ex,ey]=S.eye,[tx,ty]=S.top,[lx,ly]=S.L,[rx,ry]=S.R,[mx,my]=S.mid,bot=S.bottom;
@@ -59,12 +67,16 @@ function draw({species='candy',seed='1',mods=[],mem=[],memL=0,micro=[],line=6,fr
  if(has('check'))for(let i=0;i<6;i++)inner+=ln('ca'+i,[[mx-70+i*28,my-90],[mx-70+i*28,my+90]],line*1.2,'rgba(255,255,255,.55)')+ln('cb'+i,[[mx-90,my-70+i*28],[mx+90,my-70+i*28]],line*1.2,'rgba(255,255,255,.55)');
  if(has('sprinkle'))for(let i=0;i<16;i++){const x=mx-58+hash(sd+'kx'+i)*116,y=my-52+hash(sd+'ky'+i)*104;inner+=ln('sk'+i,[[x,y],[x+7,y+5]],line,['#2f5bff','#ffd21f','#fff','#36b37e'][i%4],1)}
  if(has('stitch')){inner+=ln('sz',[[mx+58,my-50],[mx+36,my-14],[mx+48,my+26],[mx+34,my+60]],line*.7);for(let i=0;i<6;i++)inner+=ln('sy'+i,[[mx+36,my-38+i*17],[mx+54,my-41+i*17]],line*.6)}
+ if(has('scales'))for(let i=0;i<24;i++)inner+=ln('sc'+i,[[mx-62+(i%6)*22+((i/6|0)%2)*11,my-30+(i/6|0)*24],[mx-51+(i%6)*22+((i/6|0)%2)*11,my-20+(i/6|0)*24],[mx-40+(i%6)*22+((i/6|0)%2)*11,my-30+(i/6|0)*24]],line*.6,'rgba(23,19,15,.5)',.6);
+ if(has('stars'))for(let i=0;i<8;i++){const x=mx-54+hash(sd+'tx'+i)*108,y=my-46+hash(sd+'ty'+i)*96;inner+=poly('ts'+i,Array.from({length:10},(_,j)=>{const a=j*.628-1.57,r=j%2?4:9;return[x+Math.cos(a)*r,y+Math.sin(a)*r]}),'#ffe24a',{w:2.5,a:.4,off:0})}
+ if(has('bruise'))inner+=`<g opacity=".6">${shape('bz',[[mx+14,my+14],[mx+40,my+18],[mx+38,my+8],[mx+60,my+26],[mx+36,my+44],[mx+38,my+34],[mx+12,my+32]],'#7b5cd6',{w:.01,off:0})}</g>`;
  if(has('patch'))inner+=`<path d="${curve(jit('pt',ell(ex+S.gap+3,ey,20,22),3),true)}" fill="#fff" />`;
 
  if(M('star')){for(let i=0;i<9;i++)inner+=dot('sr'+i,mx-54+hash(sd+'ax'+i)*108,my-50+hash(sd+'ay'+i)*96,2.5+hash(sd+'az'+i)*2.5,'#fff');}
  // 腳
  if(S.legs&&!['bin','sofa','ghost','plant','robot'].some(M))back+=[-24,24].map((o,i)=>ln('lg'+i,[[mx+o,bot-8],[mx+o+(i?1:-1)*2,bot+16],[mx+o+(i?12:-12),bot+19]])).join('');
 
+ if(baby){species='baby';body=shape('b',[[130,140],[156,146],[172,170],[176,196],[160,211],[130,214],[100,211],[84,196],[88,170],[104,146]],col,{a:5,inner});late+=ln('bq',[[104,204],[116,208]],line*.7)}
  if(species==='candy'){
   back+=shape('stk',[[124,185],[137,185],[136,244],[125,244]],'#fff',{a:1.4});
   const p=[],B=7;for(let i=0;i<B;i++){const k=n('cr'+i,4);for(const[u,r]of[[0,55],[.13,65+k],[.36,73+k],[.64,73+k],[.87,65+k]]){const t=(i+u)/B*6.2832+.3;p.push([130+Math.cos(t)*r,136+Math.sin(t)*r*.94])}}
@@ -165,6 +177,7 @@ function draw({species='candy',seed='1',mods=[],mem=[],memL=0,micro=[],line=6,fr
  const E=eyes||['dot','dot','wide','lid'][Math.floor(hash(sd+'eye')*4)],g=S.gap;let face='';
  for(const s of[-1,1]){const x=ex+s*g,r=s<0?6.4:7.4,y=ey+(s>0?1.5:0);
   if(E==='dot')face+=dot('ey'+s,x,y,r);
+  if(E==='shut'){face+=ln('ez'+s,[[x-9,y],[x,y+5],[x+9,y]],line*.85,INK,.6);continue}
   if(E==='wide')face+=shape('ew'+s,ell(x,y,r+4.5),'#fff',{w:line*.75,a:.8})+dot('ep'+s,x+2,y+1,3.8);
   if(E==='lid')face+=dot('ey'+s,x,y+1,r)+`<path d="M${x-10} ${y-9}h20v7h-20z" fill="${col}"/>`+ln('el'+s,[[x-10,y-1.5],[x+10,y-1.5]],line*.8,INK,.8)}
  const mY=ey+(species==='dog'?39:21),MO=Math.floor(hash(sd+'mo')*4);
@@ -181,6 +194,24 @@ function draw({species='candy',seed='1',mods=[],mem=[],memL=0,micro=[],line=6,fr
  if(has('cheek'))face+=[-1,1].map(s=>dot('ck'+s,ex+s*(g+(species==='sock'?7:17)),ey+15,7,'#ff4f6d')).join('');
  if(has('fishbone'))face+=ln('fb',[[ex+4,mY+2],[ex+44,mY+12]],line*.7,'#fff')+[14,24,34].map(o=>ln('fb'+o,[[ex+o-1,mY-6+o*.25],[ex+o-3,mY+10+o*.25]],line*.6,'#fff')).join('');
  const [gx,gy]=G;
+ if(has('glasses')){for(const s of[-1,1])face+=`<rect x="${ex+s*g-13}" y="${ey-9}" width="26" height="20" rx="4" fill="${s<0?'#e8452f':'#2f5bff'}" fill-opacity=".62" stroke="${INK}" stroke-width="${line*.8}"/>`;face+=ln('gl',[[ex-g+13,ey-1],[ex+g-13,ey-1]],line*.8)}
+ if(has('tear'))face+=shape('tr',[[ex+g+7,ey+6],[ex+g+14,ey+19],[ex+g+7,ey+27],[ex+g,ey+19]],'#7fc4ff',{w:line*.6,a:.5,off:2});
+ if(has('eyepatch'))face+=ln('ep',[[ex-g-26,ey-22],[ex+g,ey-4],[ex+g+22,ey-22]],line*.7)+shape('eq',ell(ex+g,ey+1,13,13),INK,{w:line*.5,off:0});
+ if(has('straw'))face+=ln('sw1',[[ex+4,mY+4],[ex+30,mY-8],[ex+38,mY-38],[ex+54,mY-44]],line*1.7)+ln('sw2',[[ex+4,mY+4],[ex+30,mY-8],[ex+38,mY-38],[ex+54,mY-44]],line*.7,'#ff6fae');
+ if(has('fangs'))face+=[-8,8].map((o,i)=>poly('fg'+i,[[ex+o-5,mY+2],[ex+o+5,mY+2],[ex+o,mY+18]],'#fff',{w:line*.6,a:.4,off:0})).join('');
+ if(has('whistle'))face+=shape('ws',[[ex+2,mY-2],[ex+26,mY-4],[ex+34,mY+6],[ex+24,mY+17],[ex+12,mY+9],[ex+2,mY+7]],'#ffd21f',{w:line*.7,a:.6,off:2})+dot('wt',ex+23,mY+6,3)+ln('wu',[[ex+40,mY-6],[ex+50,mY-12]],line*.6)+ln('wv',[[ex+43,mY+4],[ex+55,mY+4]],line*.6);
+ if(has('clock'))late+=shape('ck1',ell(gx,gy,17),'#fff',{w:line*.75,a:.6,off:0})+ln('ck2',[[gx,gy-9],[gx,gy],[gx+10,gy]],line*.6);
+ if(has('barcode')){late+=box('bc',gx-22,gy-13,44,26,'#fff',{w:line*.6,off:0});[0,5,8,14,18,22,27,31].forEach((o,i)=>late+=`<rect x="${gx-17+o}" y="${gy-8}" width="${1.5+i%3}" height="16" fill="${INK}"/>`)}
+ if(has('socket'))late+=box('so',gx-15,gy-17,30,34,'#fff',{w:line*.7,off:3})+ln('sp1',[[gx-5,gy-9],[gx-5,gy-1]],line*.7)+ln('sp2',[[gx+5,gy-9],[gx+5,gy-1]],line*.7)+dot('sp3',gx,gy+8,3);
+ if(has('mail'))late+=box('ml',gx-21,gy-10,42,17,'#4b4f5c',{w:line*.7,off:0})+poly('mm',[[gx-13,gy-1],[gx+11,gy-4],[gx+14,gy+19],[gx-10,gy+21]],'#fff',{w:line*.6,off:0});
+ if(has('goldfish'))late+=shape('gf',[[gx-14,gy],[gx-2,gy-9],[gx+10,gy],[gx+20,gy-8],[gx+20,gy+8],[gx+10,gy+1],[gx-2,gy+9]],'#ff7a3d',{w:line*.6,a:.6,off:2})+dot('gh',gx-7,gy-1,2.4);
+ if(has('burn'))late+=`<g opacity=".72">${dot('b1',gx-12,gy-9,5,'#7a4322')+dot('b2',gx+10,gy-10,5,'#7a4322')+ln('b3',[[gx-16,gy+4],[gx-6,gy+13],[gx+6,gy+13],[gx+16,gy+3]],line,'#7a4322')}</g>`;
+ if(has('arrow'))late+=ln('aw',[[mx+22,my+10],[rx+34,my-26]],line)+poly('ax',[[rx+28,my-34],[rx+48,my-42],[rx+52,my-24],[rx+36,my-16]],'#e8452f',{w:line*.7,off:2});
+ if(has('windkey'))back+=ln('wk',[[rx-10,ry+6],[rx+20,ry+2]],line*1.4)+shape('wl1',ell(rx+30,ry-12,12,13),'#ffd21f',{w:line*.9,a:.8})+shape('wl2',ell(rx+32,ry+15,12,13),'#ffd21f',{w:line*.9,a:.8});
+ if(has('tag'))back+=ln('tg1',[[rx-8,ry-8],[rx+12,ry-16]],line*.6)+`<g transform="rotate(14 ${rx+30} ${ry-4})">`+poly('tg2',[[rx+10,ry-12],[rx+20,ry-22],[rx+54,ry-22],[rx+54,ry+10],[rx+20,ry+10]],'#ffe24a',{w:line*.8})+`<text x="${rx+36}" y="${ry}" font-size="15" font-weight="900" text-anchor="middle" fill="${INK}">99</text>`+ln('tg3',[[rx+24,ry-1],[rx+49,ry-10]],line*.6,'#e8452f')+'</g>';
+ if(has('fishtail'))back+=shape('ft',[[rx-14,bot-32],[rx+12,bot-18],[rx+38,bot-46],[rx+34,bot-14],[rx+42,bot+14],[rx+12,bot-4],[rx-14,bot-6]],'#3fd0c9',{a:1.2});
+ if(has('tie2'))back+=ln('t9',[[rx-8,ry+4],[rx+20,ry-10],[rx+22,ry-38]],line*1.6);
+ if(has('yarn'))late+=ln('y1',[[lx+2,my-4],[mx,my+20],[rx-2,my+2]],line*.8,'#e8452f')+ln('y2',[[lx+4,my+22],[mx,my+36],[rx-2,my+20]],line*.8,'#e8452f')+shape('y3',ell(rx+22,bot-2,17),'#e8452f',{w:line*.8,a:1})+ln('y4',[[rx+10,bot-6],[rx+24,bot-10],[rx+34,bot]],line*.5)+ln('y5',[[rx-4,my+20],[rx+12,my+40],[rx+16,bot-18]],line*.8,'#e8452f');
  if(has('window'))late+=box('wi',gx-14,gy-14,28,26,'#ffe066',{w:line*.75,off:0})+ln('wa',[[gx,gy-14],[gx,gy+12]],line*.5)+ln('wb',[[gx-14,gy-1],[gx+14,gy-1]],line*.5)+dot('wc',gx-7,gy+7,4);
  if(has('zipper')){late+=ln('zp',[[gx,gy-24],[gx-1,gy+16]],line*.6);for(let i=0;i<5;i++)late+=ln('zq'+i,[[gx-6,gy-20+i*8],[gx+6,gy-20+i*8]],line*.5);late+=box('zr',gx-4,gy+14,8,14,'#ffd21f',{w:line*.55,off:0})}
  if(has('tattoo'))late+=shape('ta',[[gx,gy-5],[gx+8,gy-13],[gx+16,gy-5],[gx,gy+13],[gx-16,gy-5],[gx-8,gy-13]],'#e8452f',{w:line*.6,a:.8,off:0})+dot('tb',gx-4,gy-3,2)+dot('tc',gx+4,gy-3,2);
@@ -197,6 +228,12 @@ function draw({species='candy',seed='1',mods=[],mem=[],memL=0,micro=[],line=6,fr
  if(has('balloon'))back+=ln('bl',[[rx-2,ry-10],[rx+20,ry-50],[rx+18,ry-76]],line*.5)+shape('bo',ell(rx+18,ry-98,19,23),'#ff4f6d',{a:1});
  const hatted=['bin','shroom','king','lamp','spicy'].some(M)||(M('wet')&&L('wet')>1)||(M('sofa')&&L('sofa')>1)||(M('multi')&&L('multi')>1);
  const sx=hatted?tx+26:tx,sy=ty+(hatted?14:7);
+ if(has('candle'))top+=box('cn',sx-7,sy-26,14,34,'#fff',{w:line*.8,off:3})+ln('co',[[sx-6,sy-14],[sx+6,sy-20]],line*.5,'#e8452f')+shape('cp',[[sx,sy-52],[sx+8,sy-36],[sx,sy-29],[sx-8,sy-36]],'#ffb400',{w:line*.6,a:.8,off:2});
+ if(has('bow'))top+=shape('bw1',[[sx,sy-4],[sx-28,sy-20],[sx-30,sy+10]],'#ff4f6d',{w:line*.8,a:1})+shape('bw2',[[sx,sy-4],[sx+28,sy-20],[sx+30,sy+10]],'#ff4f6d',{w:line*.8,a:1})+dot('bw3',sx,sy-4,6);
+ if(has('nest'))top+=shape('ns2',ell(sx+4,sy-14,10,13),'#d8fbff',{w:line*.7,a:.6})+shape('ns',[[sx-30,sy-8],[sx,sy-3],[sx+30,sy-8],[sx+22,sy+9],[sx,sy+13],[sx-22,sy+9]],'#a5662f',{w:line*.8,a:2})+ln('nt',[[sx-24,sy],[sx-4,sy+6],[sx+22,sy]],line*.5);
+ if(has('umb'))top+=ln('um',[[sx,sy+4],[sx+6,sy-30]],line*.7)+shape('un',[[sx-24,sy-24],[sx-8,sy-42],[sx+12,sy-46],[sx+32,sy-34],[sx+36,sy-20],[sx+6,sy-26]],'#ff6fae',{w:line*.8,a:1});
+ if(has('lid'))top+=shape('ld1',[[sx-36,sy+7],[sx-26,sy-10],[sx,sy-17],[sx+26,sy-10],[sx+36,sy+7],[sx,sy+10]],'#c5ccd9',{w:line*.85,a:1})+dot('ld2',sx,sy-22,7);
+ if(has('mint'))top+=[-1,1].map(s=>shape('mi'+s,[[sx,sy+3],[sx+s*10,sy-16],[sx+s*30,sy-24],[sx+s*24,sy-4]],'#3fb87a',{w:line*.75,a:1,off:3})).join('');
  if(has('hair'))back+=[-14,0,14].map((o,i)=>ln('hr'+i,[[tx+o,ty+12],[tx+o*1.7,ty-14-(i%2)*8]],line*.8)).join('');
  if(has('sprout'))top+=ln('sg',[[sx,sy+4],[sx+2,sy-19]],line*.9)+shape('s1',[[sx+2,sy-18],[sx-10,sy-32],[sx-21,sy-27],[sx-12,sy-16]],'#59b947',{w:line*.75,a:.8,off:3})+shape('s2',[[sx+2,sy-18],[sx+10,sy-35],[sx+24,sy-31],[sx+15,sy-18]],'#59b947',{w:line*.75,a:.8,off:3});
  if(has('horn'))for(const s of[-1,1]){const X=tx+s*24;top+=shape('hn'+s,[[X-s*11,ty+12],[X+s*10,ty+16],[X+s*(s<0?20:14),ty-(s<0?34:16)]],'#efe6d0',{a:1,off:3})}
@@ -209,12 +246,12 @@ function draw({species='candy',seed='1',mods=[],mem=[],memL=0,micro=[],line=6,fr
  if(has('fries'))back+=[-20,-10,0,10,20].map((o,i)=>box('fr'+i,tx+o-4,ty-18-(i*7%13),9,40,'#ffd21f',{w:line*.7,off:3})).join('');
  if(has('butter'))top+=poly('bt',[[sx-18,sy-8],[sx+12,sy-14],[sx+20,sy],[sx-10,sy+7]],'#ffe24a',{w:line*.8})+shape('bu2',[[sx+6,sy+2],[sx+16,sy],[sx+15,sy+20],[sx+9,sy+22]],'#ffe24a',{w:line*.6,a:.6,off:0});
  if(has('flower'))top+=[0,1,2,3,4].map(i=>shape('fo'+i,ell(sx+Math.cos(i*1.257-1.57)*13,sy-9+Math.sin(i*1.257-1.57)*13,9),'#ff6fae',{w:line*.65,a:.6,off:2})).join('')+dot('fp',sx,sy-9,7,'#ffd21f');
- const mm=mem.slice(-3).map((id,i)=>`<g transform="translate(${(memL?[28,8,30]:[28,234,250])[i]} ${(memL?[222,176,132]:[222,224,172])[i]}) scale(.44)">${Props.draw(id,kit(sd+id,line*1.55,frame))}</g>`).join('');
+ const mm=mem.slice(-3).map((id,i)=>`<g class="mm" data-m="${id}" transform="translate(${(memL?[28,8,30]:[28,234,250])[i]} ${(memL?[222,176,132]:[222,224,172])[i]}) scale(.44)"><rect x="-64" y="-64" width="128" height="128" fill="#fff" fill-opacity="0"/>${Props.draw(id,kit(sd+id,line*1.55,frame))}${rdy?'<circle cx="44" cy="-46" r="15" fill="#ffd21f" stroke="#17130f" stroke-width="7"/>':''}</g>`).join('');
  const gh=M('ghost')?`<g opacity=".62">${back+body}</g>`:back+body,out=gh+face0+late0+face+late+front+top+head+cover;
  return (SX===1&&SY===1?out:`<g transform="translate(130 238) scale(${SX} ${SY}) translate(-130 -238)">${out}</g>`)+mm;
 }
 // micro: [{id,d}]，d=長出來的那一天。體型與體色會慢慢偏移。
-const history=(p,day)=>{const q=Math.min(day/14,1);return{seed:p.seed,species:p.species,mods:day>=14&&p.form2?FORMS2[p.form2].m:day>=7&&p.form1?[[p.form1,1]]:[],micro:p.micro.filter(m=>day>=m.d).map(m=>m.id),mem:p.show?p.show.filter(m=>(p.mem||[]).includes(m)):p.mem||[],tint:(p.tint||0)*q,sx:1+((p.sx||1)-1)*q,sy:1+((p.sy||1)-1)*q}};
+const history=(p,day)=>{const q=Math.max(0,Math.min(day/6,1));return{seed:p.seed,species:p.species,baby:p.rev==null||day<p.rev?1:0,mods:p.form2&&day>=(p.d2??14)?FORMS2[p.form2].m:p.form1&&day>=(p.d1??7)?[[p.form1,1]]:[],micro:p.micro.filter(m=>day>=m.d||m.inh).map(m=>m.id),mem:p.show?p.show.filter(m=>(p.mem||[]).includes(m)):p.mem||[],color:p.col,tint:p.col?0:(p.tint||0)*q,sx:1+((p.sx||1)-1)*q,sy:1+((p.sy||1)-1)*q}};
 // avoid：最近出現過的零件（避免每隻都長一樣）
 const roll=(seed,o={})=>{const s=String(seed),r=k=>hash(s+k),pick=(a,k)=>a[Math.floor(r(k)*a.length)],species=o.species||pick(Object.keys(SPECIES),'sp'),av=new Set(o.avoid||[]),used=new Set(),micro=[];
  const pool=Object.keys(MICRO).filter(k=>!MICRO[k].only||MICRO[k].only===species).sort((a,b)=>(av.has(a)-av.has(b))||(r(a)-(MICRO[a].only?.25:0))-(r(b)-(MICRO[b].only?.25:0)));
