@@ -114,8 +114,18 @@ html{font-size:clamp(16px,min(calc(var(--vh)*2.7),1.7vw),25px)}
 #home,#home[hidden]{display:grid!important;grid-template-columns:minmax(0,1fr) var(--pw);grid-template-rows:auto minmax(0,1fr);background:var(--ink)}
 .sc{grid-area:1/1/3/2;border-right:.3rem solid var(--ink)}.say{grid-area:1/2;min-height:6.6rem;padding:1rem 1.2rem;font-size:1.12rem;border-top:0}
 #ctl{grid-area:2/2;display:grid;grid-template-rows:minmax(0,1fr) auto;padding-bottom:3.4rem}
-.care{grid-area:1/1;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:.6rem;padding:.9rem .8rem .5rem;max-height:23rem}.care button{grid-column:span 2;min-height:0;font-size:1.05rem;gap:.2rem;border-radius:1rem}.care button:nth-child(-n+2){grid-column:span 3;font-size:1.2rem}.care svg{width:2.4rem;height:2.4rem}.care button:nth-child(-n+2) svg{width:3rem;height:3rem}.care i{font-size:.9rem}
-.lock{grid-area:1/1;position:relative;inset:auto;height:auto;max-height:23rem}.wish,.wish.hs{grid-area:2/1}
+.care{grid-area:1/1;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:.6rem;padding:.9rem .8rem .5rem;max-height:28rem}.care button{grid-column:span 2;min-height:0;font-size:1.05rem;gap:.2rem;border-radius:1rem}.care button:nth-child(-n+2){grid-column:span 3;font-size:1.2rem}.care svg{width:2.4rem;height:2.4rem}.care button:nth-child(-n+2) svg{width:3rem;height:3rem}.care i{font-size:.9rem}
+.lock{grid-area:1/1;position:relative;inset:auto;height:auto;max-height:28rem}.wish,.wish.hs{grid-area:2/1}
 .wv.on{grid-area:1/2/3/3;display:flex;flex-direction:column;justify-content:center;padding:1.2rem}
-#eggbox{bottom:3.3rem}nav{position:absolute;right:0;bottom:0;width:var(--pw);height:3.3rem;z-index:3}
+#home{isolation:isolate}nav{position:absolute;right:0;bottom:0;width:var(--pw);height:3.3rem;z-index:3}
 #page{position:absolute;right:0;top:0;bottom:3.3rem;width:var(--pw);z-index:2}}
+
+/* 1.10 跑馬燈與編號 */
+#tk{position:absolute;left:0;right:0;bottom:0;height:2.1rem;background:var(--ink);color:var(--y);overflow:hidden;pointer-events:none;visibility:hidden;transform:translateY(100%);transition:transform .25s,visibility 0s .25s}#tk.on{visibility:visible;transform:none;transition:transform .25s}#tk span{position:absolute;left:0;top:0;white-space:nowrap;line-height:2.1rem;font-weight:700;font-size:1rem;letter-spacing:.02em}
+@keyframes tkr{from{transform:translateX(var(--a))}to{transform:translateX(var(--b))}}#tk.still{height:auto;transition:none}#tk.still span{position:static;display:block;white-space:normal;line-height:1.4;padding:.4rem .8rem;text-align:center}
+.wish .tot{grid-column:1/-1}.no{font-weight:700}.no:empty{display:none}
+
+/* 1.10.1 */
+.nh{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem}.nt{font-style:normal;font-weight:900;font-size:.875rem;line-height:1.3;background:var(--y);border:.125rem solid var(--ink);border-radius:.45rem;padding:.05rem .45rem;white-space:nowrap}
+#page .hi{display:flex;align-items:center;gap:.35rem}.hi button{position:relative;min-height:0;width:1.7rem;height:1.7rem;padding:0;border-radius:50%;font-size:1rem;font-weight:900;line-height:1}.hi button::after{content:'';position:absolute;inset:-.65rem}
+.ul{margin:.25rem 0 0;padding-left:1.25rem}.ul li{margin-top:.15rem}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>數據｜WHAT THE PET?</title><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--ink:#17130f;--mut:#5d554b;--line:#e6dfcf;--bar:#2f5bff;--bg:#fff8e6;--y:#ffd21f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 64px}h1{font-size:28px;font-weight:900;margin:0}h2{font-size:20px;font-weight:900;margin:0 0 4px}p{margin:0}.mut{color:var(--mut);font-size:15px}
+button,input,select{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;min-height:46px;padding:6px 14px}button{cursor:pointer}.pri{background:var(--y)}:focus-visible{outline:4px solid var(--bar);outline-offset:2px}
+form{max-width:360px;margin:12vh auto 0;display:grid;gap:12px}form input{width:100%}#msg{font-weight:700}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px}.top>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}.kp div,section{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:14px 16px}.kp b{display:block;font-size:30px;line-height:1.2;font-weight:900}.kp .big{background:var(--y)}.kp span{font-size:15px}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:12px}section{min-width:0}section.w{grid-column:1/-1}
+.ro{display:grid;grid-template-columns:minmax(96px,9.5em) minmax(0,1fr) 7.2em;gap:10px;align-items:center;padding:5px 0;font-size:15px}.ro i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--bar);min-width:2px}.ro span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.li{margin-top:10px}
+.tb{overflow-x:auto;margin-top:10px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}th:first-child,td:first-child{text-align:left}td.l{white-space:normal;text-align:left;word-break:break-word}
+.ch{position:relative;margin-top:12px}.ch svg{display:block;width:100%;height:180px}.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:5px 10px;font-size:14px;white-space:nowrap;transform:translateX(-50%);display:none}.ax{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}[hidden]{display:none!important}
+@media(max-width:640px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.ro{grid-template-columns:5.6em minmax(0,1fr) auto}.ro span:last-child{min-width:4em}}
+</style></head><body><main>
+<form id="f"><h1>遊戲數據</h1><p class="mut">輸入在 Cloudflare 設定的密碼。</p><input id="k" type="password" autocomplete="current-password" aria-label="密碼" required><button class="pri">打開</button><p id="msg" role="alert"></p></form>
+<div id="o" hidden><div class="top"><div><h1>遊戲數據</h1></div><div><select id="d" aria-label="期間"><option value="7">近 7 天</option><option value="30" selected>近 30 天</option><option value="90">近 90 天</option></select><button id="re">重新整理</button><button id="csv">下載 CSV</button></div></div><div id="c"></div></div>
+</main>
+<script src="pet-art.js"></script><script src="props.js"></script><script src="scenes.js"></script><script src="dishes.js"></script><script src="cards.js"></script><script src="data.js"></script>
+<script>
+const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n=x=>(x||0).toLocaleString(),pc=(a,b)=>b?Math.round(a/b*100)+'%':'還沒有資料';
+let K='';try{K=sessionStorage.getItem('wtp.k')||''}catch(e){}
+const WHY={db:'資料庫還沒綁定。到 Cloudflare 專案的設定，把 D1 資料庫綁成 DB，再重新部署一次。',key:'還沒設定密碼。到 Cloudflare 專案的設定，加上變數 STATS_KEY，再重新部署一次。',pass:'密碼不對。',slow:'試太多次了，等一分鐘再來。',err:'資料庫讀取失敗，可能是今天的免費額度用完了。'};
+const call=async p=>{const r=await fetch('/api/'+p,{headers:{'x-key':encodeURIComponent(K)}});if(!r.ok){let w='';try{w=(await r.json()).why}catch(e){}throw Error(WHY[w]||'連不上後端。確認 _worker.js 有一起上傳。')}return r};
+const rows=(L,max,lab)=>`<div class="li">${L.map(x=>`<div class="ro" title="${esc(x[0])}：${esc(lab?lab(x):n(x[1]))}"><span>${esc(x[0])}</span><span><i style="width:${max?Math.max(0,x[1]/max*100):0}%"></i></span><span>${lab?lab(x):n(x[1])}</span></div>`).join('')||'<p class="mut">還沒有資料。</p>'}</div>`;
+const table=(h,L)=>`<div class="tb"><table><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${L.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const CN={w:'喝水',l:'看遠方',m:'動一動',e:'吃飯',r:'休息'},DV={phone:'手機',tablet:'平板',pc:'電腦'},HN={w:'提示喝水',l:'提示看遠方',dark:'倒數時點螢幕',pack:'背包袱走來走去'},RN={add:'加入行事曆',later:'之後再說',no:'別再問'},src=k=>({direct:'直接打開','threads.net':'Threads','threads.com':'Threads',threads:'Threads','instagram.com':'Instagram','google.com':'Google','facebook.com':'Facebook'}[k]||k);
+function draw(s){const D={};for(let t=Date.parse(s.from);t<=Date.parse(s.today);t+=864e5)D[new Date(t).toISOString().slice(0,10)]={dau:0,opens:0,secs:0,looks:0,neu:0};s.days.forEach(x=>Object.assign(D[x.d]??={},x));s.neu.forEach(x=>{if(D[x.d])D[x.d].neu=x.c});
+ const L=Object.entries(D),T=k=>L.reduce((a,x)=>a+(x[1][k]||0),0),td=D[s.today],neu=T('neu'),f=s.fun,ud=T('dau'),mx=Math.max(1,...L.map(x=>x[1].dau)),W=100/L.length,FL=[['第一次打開',f.a],['破蛋',f.b],['喝水',f.c],['看完遠方',f.d],['揭曉物種',f.e],['隔天回來',s.ret[0].r||0]];
+ $('c').innerHTML=`<div class="kp"><div class="big"><b>${n(s.star)}</b><span>近 7 天有 3 天以上看完遠方的人</span></div><div><b>${n(td.dau)}</b><span>今天的玩家</span></div><div><b>${n(s.wau)}</b><span>近 7 天的玩家</span></div><div><b>${n(neu)}</b><span>這段期間的新玩家</span></div><div><b>${T('opens')?(T('secs')/T('opens')/60).toFixed(1):0} 分</b><span>平均每次停留</span></div><div><b>${ud?(T('opens')/ud).toFixed(1):0} 次</b><span>每人每天打開</span></div><div><b>${n(s.all.b)}</b><span>誕生總數</span></div><div><b>${n(s.all.d)}</b><span>做成料理</span></div></div>
+ ${neu<100?'<p class="mut" style="margin:0 0 12px">新玩家還不到 100 人，百分比看看就好，先別下結論。</p>':''}<div class="gr">
+ <section class="w"><h2>每天的玩家</h2><p class="mut">凌晨 4 點換日。</p><div class="ch" id="ch"><svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="每天玩家數長條圖，最高 ${mx} 人"><line x1="0" x2="100" y1="99.7" y2="99.7" stroke="#bfb6a3" stroke-width=".6"/>${L.map((x,i)=>`<rect x="${i*W+W*.14}" width="${W*.72}" y="${100-x[1].dau/mx*96}" height="${x[1].dau/mx*96}" fill="var(--bar)"/>`).join('')}</svg><div class="tip"></div></div><div class="ax"><span>${s.from.slice(5)}</span><span>最高 ${n(mx)} 人</span><span>${s.today.slice(5)}</span></div><details><summary>看每天的數字</summary>${table(['日期','玩家','新玩家','打開','停留（分）','看完遠方'],[...L].reverse().map(([d,x])=>[d,n(x.dau),n(x.neu),n(x.opens),n(Math.round((x.secs||0)/60)),n(x.looks)]))}</details></section>
+ <section><h2>新玩家第一天走到哪一步</h2><p class="mut">這段期間第一次來的 ${n(f.a)} 人。揭曉物種算到第二天。</p>${rows(FL,f.a,x=>`${n(x[1])} 人，${pc(x[1],f.a)}`)}</section>
+ <section><h2>會不會回來</h2><p class="mut">第一次玩之後，剛好在那一天有打開的比例。</p>${`<div class="li">${s.ret.map(x=>`<div class="ro"><span>${x.n} 天後</span><span><i style="width:${x.c?(x.r||0)/x.c*100:0}%"></i></span><span>${x.c?`${pc(x.r||0,x.c)}（${n(x.r)}/${n(x.c)}）`:'時間還沒到'}</span></div>`).join('')}</div>`}</section>
+ <section><h2>會不會養下一隻</h2>${rows([['養過 1 隻',s.pets.a],['養到第 2 隻',s.pets.b],['養到第 3 隻',s.pets.c]],s.pets.a,x=>n(x[1])+' 人')}${s.end.length?table(['離開家裡','次數','平均第幾天'],s.end.map(x=>[x.k==='pod'?'送進太空艙':'做成料理',n(x.c),x.g])):''}</section>
+ <section><h2>看遠方有沒有看完</h2>${rows([['開始',s.look.s],['看完',s.look.e],['先不看',s.look.q]],s.look.s,x=>n(x[1])+' 次')}</section>
+ <section><h2>動作次數</h2>${(L2=>rows(L2,Math.max(1,...L2.map(x=>x[1])),x=>n(x[1])+' 次'))([...s.care.map(x=>[CN[x.k]||x.k,x.c]),['看遠方',s.look.e||0]].sort((a,b)=>b[1]-a[1]))}</section>
+ <section><h2>從哪裡來</h2>${rows(s.src.map(x=>[src(x.k),x.c]),Math.max(1,...s.src.map(x=>x.c)),x=>n(x[1])+' 人')}</section>
+ <section><h2>用什麼玩</h2>${rows(s.dev.map(x=>[DV[x.k]||x.k,x.c]),Math.max(1,...s.dev.map(x=>x.c)),x=>n(x[1])+' 人')}</section>
+ <section><h2>新手提示有沒有用</h2>${s.hint.length?table(['提示','出現','之後照做'],s.hint.map(x=>[HN[x.k]||esc(x.k),n(x.c),x.k==='dark'?'不適用':`${n(x.o)}（${pc(x.o,x.c)}）`])):'<p class="mut">還沒有資料。</p>'}</section>
+ <section><h2>行事曆提醒</h2>${rows(s.rem.map(x=>[RN[x.k]||x.k,x.c]),Math.max(1,...s.rem.map(x=>x.c)),x=>n(x[1])+' 人')}<p class="mut" style="margin-top:8px">回答過近況選擇題的有 ${n(s.news)} 人。</p></section>
+ <section class="w"><h2>願望</h2>${s.wish.length?table(['願望','線索到齊','出發','完成','中途回家','完成率'],s.wish.map(x=>[esc(Data.H[x.k]?.n||x.k),n(x.r),n(x.g),n(x.e),n(x.q),pc(x.e,x.g)])):'<p class="mut">還沒有資料。</p>'}</section>
+ <section class="w"><h2>程式錯誤</h2>${s.err.length?table(['版本','次數','影響人數','訊息'],s.err.map(x=>[esc(x.v),n(x.c),n(x.u),esc(x.k)])):'<p class="mut">沒有錯誤。</p>'}</section></div>
+ <p class="mut" style="margin-top:16px">共 ${n(s.all.u)} 個瀏覽器、${n(s.all.e)} 筆事件。同一個人換手機或清掉瀏覽資料，會算成另一個人。</p>`;
+ const ch=$('ch'),tip=ch.querySelector('.tip'),mv=e=>{const r=ch.getBoundingClientRect(),i=Math.max(0,Math.min(L.length-1,Math.floor((e.clientX-r.left)/r.width*L.length))),[d,x]=L[i];tip.style.display='block';tip.style.left=Math.max(80,Math.min(r.width-80,(i+.5)/L.length*r.width))+'px';tip.textContent=`${d.slice(5)}：${n(x.dau)} 人，新玩家 ${n(x.neu)}`};ch.onpointermove=mv;ch.onpointerdown=mv;ch.onpointerleave=()=>tip.style.display='none'}
+async function load(){$('msg').textContent='讀取中。';try{const s=await(await call('stats?days='+$('d').value)).json();try{sessionStorage.setItem('wtp.k',K)}catch(e){}$('f').hidden=true;$('o').hidden=false;draw(s)}catch(e){$('f').hidden=false;$('o').hidden=true;$('msg').textContent=e.message}}
+$('f').onsubmit=e=>{e.preventDefault();K=$('k').value;load()};$('d').onchange=load;$('re').onclick=load;
+$('csv').onclick=async()=>{const b=$('csv');b.disabled=true;try{const u=URL.createObjectURL(await(await call('csv')).blob()),a=document.createElement('a');a.href=u;a.download='what-the-pet-data.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),5e3)}catch(e){alert(e.message)}b.disabled=false};
+if(K)load();
+</script></body></html>
