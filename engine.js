@@ -62,7 +62,10 @@ const at23=now=>{const d=new Date(now-4*36e5);d.setHours(23,0,0,0);return+d};
 function spread(s,now,n){const end=Math.max(at23(now),now+90*MIN),k=Math.min(n,Math.floor((end-now)/(45*MIN))),gap=(end-now)/Math.max(k,1);return Array.from({length:k},(_,i)=>Math.round(now+gap*(i+1-(i===k-1?.15:0)+(R(s,'sp'+i)-.5)*.35)))}
 // 平均分給家裡的寵物：今天比較少的先
 function drop(s,now,p){const L=home(s),q=p||[...L].sort((a,b)=>(a.evN||0)-(b.evN||0)||(a.id===s.act?-1:1))[0];if(!q)return 0;const n=q.evN||0;push(s,q,now,false,KIND[s.plan.c%10]);if(q.evN===n)push(s,q,now,false);if(q.evN===n)return 0;s.plan.c++;return 1}
-function plan(s,now){const L=home(s);if(!L.length)return;const cap=CAP[Math.min(2,L.length)];
+function plan(s,now){const L=home(s);if(!L.length)return;
+ // 第一隻的第一天：等看完一次遠方、揭曉完物種，才開始有近況
+ if(!s.plan&&s.total<=1&&L[0].age<1&&(s.set.intro<3||s.queue.length))return;
+const cap=CAP[Math.min(2,L.length)];
  if(!s.plan||s.plan.n!==s.day.n){const had=L.reduce((a,p)=>a+(p.evN||0),0);s.plan={n:s.day.n,c:had,x:0,q:[],ids:L.map(p=>p.id)};for(let i=had;i<2;i++)drop(s,now);s.plan.q=spread(s,now,cap-Math.max(2,had));return}
  const P=s.plan;for(const p of L)if(!P.ids.includes(p.id)){P.ids.push(p.id);if(!p.evN)drop(s,now,p);P.q=spread(s,now,Math.max(1,cap-P.c))}
  P.q=P.q.filter(t=>t<now+DAY);const due=P.q.filter(t=>t<=now).length;if(!due)return;P.q=P.q.slice(due);for(let i=0;i<Math.min(2,due);i++)drop(s,now);if(due>2)P.q=spread(s,now,P.q.length+due-2)}
