@@ -74,7 +74,7 @@ function add(s,p,i,H,away,w){s.inbox.push({p:p.id,i,d:p.age,hh:H%12||12,away:awa
 function push(s,p,now,away,want){const H=hour(now),nt=H>=23||H<4,hob=p.hob.map(x=>x.id),base=D.E.map((e,i)=>i).filter(i=>{const e=D.E[i];return!s.inbox.some(x=>x.i===i)&&(!e.p||p.pers.includes(e.p))&&(!e.h||hob.includes(e.h))&&(!e.sp||(e.sp===p.species&&p.rev!=null))&&(!e.s||e.s===s.scene)&&(!e.a||p.age>=e.a)&&(!e.n||nt)&&(away||want===undefined||live(i)===!!want)&&!(away&&live(i))});s.seen=s.seen||[];let pool=base.filter(i=>!s.seen.includes(i));if(!pool.length){s.seen=s.seen.filter(i=>!base.includes(i)).concat(s.seen.filter(i=>base.includes(i)).slice(-Math.floor(base.length/2)));pool=base.filter(i=>!s.seen.includes(i));if(!pool.length)return}
  const lg=s.lg,wt=pool.map(i=>{const e=D.E[i];return e.n?6:e.g?(e.g===lg?.5:2.2):e.sp?4:e.p||e.h||e.s?2.2:1});let r=R(s,'ev')*wt.reduce((a,b)=>a+b,0),j=0;while((r-=wt[j])>0&&j<pool.length-1)j++;const i=pool[j];if(D.E[i].g)s.lg=D.E[i].g;s.seen.push(i);p.evN=(p.evN||0)+(away?0:1);if(!away)p.evT=now;add(s,p,i,H,away)}
 // 回答近況：o = c 的序號或小遊戲的 'w'|'l'|'d'；w = 填的詞
-function answer(s,x,o,w){const e=ev(x.i),c=e.c?e.c[o].slice(1):e[o];if(!c||x.done)return null;const p=pet(s,x.p),fill=t=>t.replace(/\{w\}/g,w||x.w||'');x.done=1;const r=p?effect(s,p,c[1]):null;if(c[2]&&p)s.fu=[...(s.fu||[]),{p:p.id,k:c[2],d:p.age+1,...(w?{w}:{})}];x.re=fill(c[0])+(r?.card?`得到「${Cards.C[r.card.id].n}」。`:r?.t?' '+r.t:'');return x.re}
+function answer(s,x,o,w){const e=ev(x.i),c=e.c?e.c[o].slice(1):e[o];if(!c||x.done)return null;const p=pet(s,x.p),fill=t=>t.replace(/\{w\}/g,w||x.w||'');x.done=1;const r=p?effect(s,p,c[1]):null;answer.last=r?.card||null;if(c[2]&&p)s.fu=[...(s.fu||[]),{p:p.id,k:c[2],d:p.age+1,...(w?{w}:{})}];x.re=fill(c[0])+(r?.card?`得到「${Cards.C[r.card.id].n}」。`:r?.t?' '+r.t:'');return x.re}
 function sync(s,now){mig(s);const n=dayNum(now);if(n>s.day.n)s.day={n,c:{},last:s.day.last};else if(n<s.day.n){const back=s.day.n-n;for(const p of s.pets)if(p.at==='home')p.born-=back;s.day.n=n}
  for(const k in s.day.last)if(s.day.last[k]>now)s.day.last[k]=now;if(s.sp.until>now+6e4)s.sp.until=0;
  for(const p of home(s)){const to=Math.max(p.age,n-p.born);while(p.age<to){p.age++;step(s,p,p.age,now)}hidden(s,p,now);events(s,p,now)}
@@ -95,10 +95,10 @@ function roam(s,p,any,now=s.t,r={}){const ids=Object.keys(D.F).filter(x=>x!==s.s
 function count(s,k,now){s.day.c[k]=(s.day.c[k]||0)+1;s.day.last[k]=now;s.sp.n=0;const H=hour(now);for(const p of home(s)){const b=p.hab[p.age]=p.hab[p.age]||{};b[k]=(b[k]||0)+1;if(b.h==null)b.h=H+new Date(now).getMinutes()/60;if(H>=23||H<4)b.nt=(b.nt||0)+1;for(const d in p.hab)if(+d<p.age-20)delete p.hab[d];if(p.rev==null&&Object.keys(b).reduce((a,x)=>a+('wlmer'.includes(x)?b[x]:0),0)>=2)reveal(s,p,p.age);hidden(s,p,now)}}
 const gain=(s,c)=>{const first=!s.dex.card[c];s.cards[c]=(s.cards[c]||0)+1;s.dex.card[c]=(s.dex.card[c]||0)+1;s.rc=[...(s.rc||[]),c].slice(-8);return{id:c,first}};
 const missing=(s,p)=>{const w=wish(p);return w?D.H[w.id].c.filter(c=>!s.cards[c]):[]};
-function trip(s,p){const m=missing(s,p),here=m.filter(c=>D.F[s.scene].includes(c)),pr=(here.length?.35:.13)+(s.boost.w?.2:0);
- if(m.length&&(p.miss>=3||R(s,'tr')<pr)){p.miss=0;return{...gain(s,pick(here.length?here:m,R(s,'tc'))),need:1}}
+function trip(s,p,sure){const m=missing(s,p),here=m.filter(c=>D.F[s.scene].includes(c)),pr=(here.length?.35:.13)+(s.boost.w?.2:0);
+ if(m.length&&(sure||p.miss>=3||R(s,'tr')<pr)){p.miss=0;return{...gain(s,pick(here.length?here:m,R(s,'tc'))),need:1}}
  if(m.length)p.miss++;const pool=D.F[s.scene].filter(c=>!m.includes(c)),n1=pool.filter(c=>!s.cards[c]),nw=n1.length?n1:pool.filter(c=>!(s.rc||[]).includes(c));return{...gain(s,pick(nw.length?nw:pool.length?pool:['tooth'],R(s,'tj'))),need:0}}
-function look(s,now){if(status(s,'l',now).st!=='ok')return[];count(s,'l',now);const p=act(s);if(!p)return[];const out=[trip(s,p)];if(s.boost.e)out.push(trip(s,p));s.boost={};out.ev=extra(s,'l',now);return out}
+function look(s,now,sure){if(status(s,'l',now).st!=='ok')return[];count(s,'l',now);const p=act(s);if(!p)return[];const out=[trip(s,p,sure)];if(s.boost.e)out.push(trip(s,p));s.boost={};out.ev=extra(s,'l',now);return out}
 const needs=(s,p,c)=>p.hob.some(h=>!h.done&&D.H[h.id].c.includes(c)),needers=(s,c)=>home(s).filter(p=>needs(s,p,c));
 const missingOf=(s,id)=>D.H[id].c.filter(c=>!s.cards[c]);
 const ready=(s,p)=>!!wish(p)&&!missing(s,p).length;
