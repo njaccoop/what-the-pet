@@ -53,7 +53,7 @@ const kit=(sd,line=6,frame=0)=>{
  return{n,jit,curve,ell,shape,ln,dot,box,poly,f};
 };
 const hue=(hex,d)=>{if(!d)return hex;let[r,g,b]=[1,3,5].map(i=>parseInt(hex.substr(i,2),16)/255);const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,c=M-m,s=c?c/(1-Math.abs(2*l-1)):0;let h=c?(M===r?((g-b)/c+6)%6:M===g?(b-r)/c+2:(r-g)/c+4)*60:0;h=(h+d+360)%360;const k=n=>(n+h/30)%12,A=s*Math.min(l,1-l),q=n=>Math.round(255*(l-A*Math.max(-1,Math.min(k(n)-3,9-k(n),1)))).toString(16).padStart(2,'0');return'#'+q(0)+q(8)+q(4)};
-function draw({species='candy',baby=0,seed='1',mods=[],mem=[],memL=0,rdy=0,micro=[],line=6,frame=0,color,eyes,tint=0,sx:SX=1,sy:SY=1}={}){
+function draw({species='candy',baby=0,seed='1',mods=[],mem=[],memL=0,rdy=0,micro=[],line=6,frame=0,color,eyes,tint=0,sx:SX=1,sy:SY=1,gulp=0,tum=null,blk=null}={}){
  const S=baby?BABY:SPECIES[species],col=hue(color||SPECIES[species].color,tint),sd=String(seed);
  const {n,jit,curve,ell,shape,ln,dot,box,poly}=kit(sd,line,frame);
  const txt=(x,y,s,t,c)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="900" text-anchor="middle" fill="${c}">${t}</text>`;let late0='';const g0=S.gap,mY0=S.eye[1]+(species==='dog'?39:species==='goblin'?43:21);
@@ -277,11 +277,15 @@ function draw({species='candy',baby=0,seed='1',mods=[],mem=[],memL=0,rdy=0,micro
  if(has('butter'))top+=poly('bt',[[sx-18,sy-8],[sx+12,sy-14],[sx+20,sy],[sx-10,sy+7]],'#ffe24a',{w:line*.8})+shape('bu2',[[sx+6,sy+2],[sx+16,sy],[sx+15,sy+20],[sx+9,sy+22]],'#ffe24a',{w:line*.6,a:.6,off:0});
  if(has('flower'))top+=[0,1,2,3,4].map(i=>shape('fo'+i,ell(sx+Math.cos(i*1.257-1.57)*13,sy-9+Math.sin(i*1.257-1.57)*13,9),'#ff6fae',{w:line*.65,a:.6,off:2})).join('')+dot('fp',sx,sy-9,7,'#ffd21f');
  const mm=mem.slice(-3).map((id,i)=>`<g class="mm" data-m="${id}" transform="translate(${(memL?[28,8,30]:[28,234,250])[i]} ${(memL?[222,176,132]:[222,224,172])[i]}) scale(.44)"><rect x="-64" y="-64" width="128" height="128" fill="#fff" fill-opacity="0"/>${Props.draw(id,kit(sd+id,line*1.55,frame))}${rdy?'<circle cx="44" cy="-46" r="15" fill="#ffd21f" stroke="#17130f" stroke-width="7"/>':''}</g>`).join('');
+ if(gulp)late+=`<ellipse cx="${ex}" cy="${mY0+4}" rx="19" ry="16" fill="${INK}"/><path d="M${ex-12} ${mY0+12}Q${ex} ${mY0+2} ${ex+12} ${mY0+12}Q${ex+8} ${mY0+18} ${ex} ${mY0+18}Q${ex-8} ${mY0+18} ${ex-12} ${mY0+12}Z" fill="#ff6b57"/>`;
+ // 剛吃下去的東西，在肚子上鼓出形狀
+ if(tum){const u=shape('tum',ell(gx,gy,30,21),col,{w:line*.9,a:1,off:0,inner:'<rect width="260" height="260" fill="#fff" opacity=".5"/>'})+`<g transform="translate(${gx} ${gy}) rotate(-6) scale(.31) translate(-60 -58)">${tum}</g>`+ln('tu1',[[gx-38,gy-13],[gx-46,gy-18]],line*.7)+ln('tu2',[[gx+38,gy-13],[gx+46,gy-18]],line*.7);if(species==='goblin')cover+=u;else late+=u}
+ if(blk){const y=Math.min(mY0+13,bot-44);cover+=shape('blk',[[lx-12,y+8],[mx-24,y],[mx+22,y+5],[rx+12,y],[rx+18,bot-10],[rx+8,bot+8],[mx+18,bot+3],[mx-22,bot+9],[lx-10,bot+4],[lx-18,bot-12]],blk.g,{a:1.4,off:3})+`<g transform="translate(${mx} ${(y+bot)/2+4}) rotate(5) scale(${Math.min(.62,(bot-y)/118)}) translate(-60 -58)">${blk.s}</g>`}
  const gh=M('ghost')?`<g opacity=".62">${back+body}</g>`:back+body,out=gh+face0+late0+face+late+front+top+head+cover;
  return (SX===1&&SY===1?out:`<g transform="translate(130 238) scale(${SX} ${SY}) translate(-130 -238)">${out}</g>`)+mm;
 }
 // micro: [{id,d}]，d=長出來的那一天。體型與體色會慢慢偏移。
-const history=(p,day)=>{const q=Math.max(0,Math.min(day/6,1));return{seed:p.seed,species:p.species,baby:p.rev==null||day<p.rev?1:0,mods:p.form2&&day>=(p.d2??14)?FORMS2[p.form2].m:p.form1&&day>=(p.d1??7)?[[p.form1,1]]:[],micro:p.micro.filter(m=>day>=m.d||m.inh).map(m=>m.id),mem:p.show?p.show.filter(m=>(p.mem||[]).includes(m)):p.mem||[],color:p.col,tint:p.col?0:(p.tint||0)*q,sx:1+((p.sx||1)-1)*q,sy:1+((p.sy||1)-1)*q}};
+const history=(p,day)=>{const q=Math.max(0,Math.min(day/4,1));return{seed:p.seed,species:p.species,baby:p.rev==null||day<p.rev?1:0,mods:p.form2&&day>=(p.d2??14)?FORMS2[p.form2].m:p.form1&&day>=(p.d1??7)?[[p.form1,1]]:[],micro:p.micro.filter(m=>day>=m.d||m.inh).map(m=>m.id),mem:p.show?p.show.filter(m=>(p.mem||[]).includes(m)):p.mem||[],color:p.col,tint:p.col?0:(p.tint||0)*q,sx:1+((p.sx||1)-1)*q,sy:1+((p.sy||1)-1)*q}};
 // avoid：最近出現過的零件（避免每隻都長一樣）
 const roll=(seed,o={})=>{const s=String(seed),r=k=>hash(s+k),pick=(a,k)=>a[Math.floor(r(k)*a.length)],species=o.species||pick(Object.keys(SPECIES),'sp'),av=new Set(o.avoid||[]),used=new Set(),micro=[];
  const pool=Object.keys(MICRO).filter(k=>!MICRO[k].only||MICRO[k].only===species).sort((a,b)=>(av.has(a)-av.has(b))||(r(a)-(MICRO[a].only?.25:0))-(r(b)-(MICRO[b].only?.25:0)));

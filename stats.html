@@ -42,6 +42,7 @@ function draw(s){const D={};for(let t=Date.parse(s.from);t<=Date.parse(s.today);
  <section><h2>用什麼玩</h2>${rows(s.dev.map(x=>[DV[x.k]||x.k,x.c]),Math.max(1,...s.dev.map(x=>x.c)),x=>n(x[1])+' 人')}</section>
  <section><h2>新手提示有沒有用</h2>${s.hint.length?table(['提示','出現','之後照做'],s.hint.map(x=>[HN[x.k]||esc(x.k),n(x.c),x.k==='dark'?'不適用':`${n(x.o)}（${pc(x.o,x.c)}）`])):'<p class="mut">還沒有資料。</p>'}</section>
  <section><h2>行事曆提醒</h2>${rows(s.rem.map(x=>[RN[x.k]||x.k,x.c]),Math.max(1,...s.rem.map(x=>x.c)),x=>n(x[1])+' 人')}<p class="mut" style="margin-top:8px">回答過近況選擇題的有 ${n(s.news)} 人。</p></section>
+ <section><h2>牠也想一起</h2>${rows((s.share||[]).map(x=>[CN[x.k]||x.k,x.c,x.y]),Math.max(1,...(s.share||[]).map(x=>x.c)),x=>`${n(x[1])} 次，點了 ${Math.round(x[2]/x[1]*100)}%`)}</section>
  <section class="w"><h2>願望</h2>${s.wish.length?table(['願望','線索到齊','出發','完成','中途回家','完成率'],s.wish.map(x=>[esc(Data.H[x.k]?.n||x.k),n(x.r),n(x.g),n(x.e),n(x.q),pc(x.e,x.g)])):'<p class="mut">還沒有資料。</p>'}</section>
  <section class="w"><h2>程式錯誤</h2>${s.err.length?table(['版本','次數','影響人數','訊息'],s.err.map(x=>[esc(x.v),n(x.c),n(x.u),esc(x.k)])):'<p class="mut">沒有錯誤。</p>'}</section></div>
  <p class="mut" style="margin-top:16px">共 ${n(s.all.u)} 個瀏覽器、${n(s.all.e)} 筆事件。同一個人換手機或清掉瀏覽資料，會算成另一個人。</p>`;

@@ -26,25 +26,29 @@ const fit=(a,x)=>{let v=0;for(const k in a)v+=a[k]*(k==='low'||k==='nt'||k==='re
 const cap=(w,c=.45)=>{const ks=Object.keys(w);let q={...w};for(let i=0;i<60;i++){const S=ks.reduce((a,k)=>a+q[k],0);for(const k of ks)q[k]/=S;const over=ks.filter(k=>q[k]>c+1e-9);if(!over.length)break;const rest=ks.filter(k=>!over.includes(k)),sr=rest.reduce((a,k)=>a+q[k],0),left=1-over.length*c;for(const k of over)q[k]=c;for(const k of rest)q[k]*=left/sr}return q};
 const sig=p=>Object.keys(p.hab).map(d=>d+':'+['w','l','m','e','r'].map(k=>p.hab[d][k]||0).join('')).join('|'),avoid=(s,p,f)=>(s.rf||[]).includes(f)?.1:1,note=(s,f)=>{s.rf=[...(s.rf||[]),f].slice(-8)};
 function odds1(s,p){const {x}=feat(p,0,Math.max(1,p.age-1)),w={};for(const f in A.FORMS){let i=1;if(p.hob.some(o=>D.H[o.id].f===f))i*=1.5;if(p.hob.some(o=>o.done&&D.H[o.id].f===f))i*=1.6;if(p.pers.some(q=>D.P[q].f.includes(f)))i*=1.35;if(p.hidOn&&D.HID[p.hid].f.includes(f))i*=1.5;w[f]=fit(D.FA[f],x)*clamp(i,.5,2.4)*(s.dex.f1[f]?.4:1)*avoid(s,p,f)}return cap(w)}
-function odds2(s,p){const {x}=feat(p,0,Math.max(5,p.age-1)),w={};for(const f in A.FORMS2){const F=A.FORMS2[f],rel=F.from.includes(p.form1);let i=rel?6:.16;const m=Math.max(...F.m.map(v=>fit(D.FA[v[0]]||{},x)));if(p.hob.some(o=>o.done&&F.m.some(v=>v[0]===D.H[o.id].f)))i*=1.6;if(p.hidOn&&F.from.concat(f).some(v=>D.HID[p.hid].f.includes(v)))i*=1.4;w[f]=i*Math.sqrt(m)*(s.dex.f2[f]?.4:1)*avoid(s,p,f)}return cap(w)}
+function odds2(s,p){const {x}=feat(p,0,Math.max(3,p.age-1)),w={};for(const f in A.FORMS2){const F=A.FORMS2[f],rel=F.from.includes(p.form1);let i=rel?6:.16;const m=Math.max(...F.m.map(v=>fit(D.FA[v[0]]||{},x)));if(p.hob.some(o=>o.done&&F.m.some(v=>v[0]===D.H[o.id].f)))i*=1.6;if(p.hidOn&&F.from.concat(f).some(v=>D.HID[p.hid].f.includes(v)))i*=1.4;w[f]=i*Math.sqrt(m)*(s.dex.f2[f]?.4:1)*avoid(s,p,f)}return cap(w)}
 const draw=(w,r)=>{let a=0;for(const k in w){a+=w[k];if(r<=a)return k}return Object.keys(w)[0]};
-function why(p,to,now){const L={w:'杯水',l:'次遠方',m:'次動一動',e:'頓飯',r:'次休息'},T={w:14,l:10,m:10,e:9,r:7},wk=to>=4?'這週':'這幾天',q={},top={};for(let d=Math.max(0,to-6);d<=to;d++)for(const k in L){const v=(p.hab[d]||{})[k]||0;q[k]=(q[k]||0)+v;if(v>((top[k]||{}).v||0))top[k]={v,d}}
+function why(p,to,now){const L={w:'杯水',l:'次遠方',m:'次動一動',e:'頓飯',r:'次休息'},T={w:14,l:10,m:10,e:9,r:7},wk=to>=3?'這週':'這幾天',q={},top={};for(let d=Math.max(0,to-6);d<=to;d++)for(const k in L){const v=(p.hab[d]||{})[k]||0;q[k]=(q[k]||0)+v;if(v>((top[k]||{}).v||0))top[k]={v,d}}
  const k=Object.keys(L).filter(k=>q[k]).sort((a,b)=>q[b]/T[b]-q[a]/T[a])[0];if(!k)return'原因不明。你不在的時候，牠自己決定的。';if(q[k]===1)return`牠似乎受到${wk}唯一那 1 ${L[k]}的影響。`;const dt=new Date((p.born+top[k].d)*DAY+new Date(now).getTimezoneOffset()*MIN+12*36e5);return`牠似乎受到${wk} ${q[k]} ${L[k]}的影響${top[k].v>1?`，尤其是星期${'日一二三四五六'[dt.getDay()]}`:''}。`}
-// ---- 每日推進
-function step(s,p,d,now){const q=s.queue,sd=p.seed+'d'+d;
- if(p.rev==null)reveal(s,p,d);
- if([1,3,4,5].includes(d)||(d>6&&(d-6)%4===0)){const {q:hq}=feat(p,Math.max(0,d-2),d-1),dom=Object.keys(hq).sort((a,b)=>hq[b]/({w:4,l:3,m:3,e:2,r:1})[b]-hq[a]/({w:4,l:3,m:3,e:2,r:1})[a])[0];
-  if(h(sd+'g')<.7||(d===5&&!p.micro.length)){const used=p.micro.map(m=>A.MICRO[m.id].p),pool=Object.keys(A.MICRO).filter(k=>{const m=A.MICRO[k];return(!m.only||m.only===p.species)&&!used.includes(m.p)});
+// ---- 每日推進。END：最終進化的內部天數（畫面上是第 5 天）
+const END=4;
+// 長零件；sure = 一定會長（最終進化當天）
+function grow(s,p,d,sure){const q=s.queue,sd=p.seed+'d'+d;
+const {q:hq}=feat(p,Math.max(0,d-2),d-1),dom=Object.keys(hq).sort((a,b)=>hq[b]/({w:4,l:3,m:3,e:2,r:1})[b]-hq[a]/({w:4,l:3,m:3,e:2,r:1})[a])[0];
+  if(sure||h(sd+'g')<(d<END?.9:.7)||(d===3&&!p.micro.length)){const used=p.micro.map(m=>A.MICRO[m.id].p),pool=Object.keys(A.MICRO).filter(k=>{const m=A.MICRO[k];return(!m.only||m.only===p.species)&&!used.includes(m.p)});
    if(pool.length){const sc=k=>h(sd+k)+(s.recent.includes(k)?1:0)-(hq[dom]&&D.PW[dom].includes(k)?.35:0)-(A.MICRO[k].only?.15:0);const id=pool.sort((a,b)=>sc(a)-sc(b))[0];p.micro.push({id,d});s.recent.push(id);if(s.recent.length>14)s.recent.shift();q.push({k:'grow',p:p.id,d,t:A.MICRO[id].t});log(p,d,A.MICRO[id].t)}}
   else log(p,d,'什麼都沒長。牠請你不要一直看。');
   if(h(sd+'pz')<.28){const M={w:'calm',l:'curious',m:'proud',e:'greedy',r:'lazy'},n=hq[dom]?M[dom]:'forget';shift(s,p,n,d,1)}}
- if(d>=2&&!p.form1)evo1(s,p,d,now);else if(d>=6&&!p.form2)evo2(s,p,d,now);
+function step(s,p,d,now){const sd=p.seed+'d'+d;
+ if(p.rev==null)reveal(s,p,d);
+ if([1,3,5].includes(d)||(d>5&&(d-5)%4===0))grow(s,p,d);
+ if(d>=2&&!p.form1)evo1(s,p,d,now);else if(d>=END&&!p.form2)evo2(s,p,d,now);
  if(d>=2&&!wish(p)&&p.hob.length<20)newHobby(s,p,d,1);
  else if(d>=2&&p.hob.filter(x=>!x.done).length<2&&p.hob.length<20&&h(sd+'nh')<.4)newHobby(s,p,d,1)}
 function reveal(s,p,d){if(p.rev!=null)return;p.rev=d;(s.dex.sp=s.dex.sp||{})[p.species]=1;const t=D.REV[p.species];s.queue.push({k:'rev',p:p.id,d,t});log(p,d,'揭曉：牠是'+A.SPECIES[p.species].name+'。')}
 function evo1(s,p,d,now){const f=draw(odds1(s,p),h(p.seed+'d'+d+'e1'+sig(p)));p.form1=f;p.d1=d;note(s,f);s.dex.f1[f]=p.species;s.queue.push({k:'evo',n:1,p:p.id,d,t:D.F1[f],y:why(p,d-1,now)});log(p,d,'第二次進化：'+A.FORMS[f]+A.SPECIES[p.species].name+'。')}
 function evo2(s,p,d,now){const f=draw(odds2(s,p),h(p.seed+'d'+d+'e2'+sig(p)));p.form2=f;p.d2=d;note(s,f);s.dex.f2[f]=p.species;s.queue.push({k:'evo',n:2,p:p.id,d,t:D.F2[f],y:why(p,d-1,now)});log(p,d,'最終進化：'+A.FORMS2[f].n+A.SPECIES[p.species].name+'。留下一顆蛋。');
- s.eggs=[...(s.eggs||[]),{id:uid(),who:title(p,d),sp:p.species,f:f,pers:[...p.pers],hob:p.hob.map(x=>x.id),parts:p.micro.map(m=>m.id),col:p.col||A.hue(A.SPECIES[p.species].color,p.tint||0)}].slice(-12)}
+ s.eggs=[...(s.eggs||[]),{id:uid(),who:title(p,d),sp:p.species,f:f,pers:[...p.pers],hob:p.hob.map(x=>x.id),parts:p.micro.map(m=>m.id),col:p.col||A.hue(A.SPECIES[p.species].color,p.tint||0)}].slice(-12);grow(s,p,d,1)}
 // 舊存檔：14 天制 → 7 天制
 function mig(s){s.eggs=s.eggs||[];s.dex.sp=s.dex.sp||{};for(const p of s.pets){if(p.rev===undefined)p.rev=0;if(p.rev!=null)s.dex.sp[p.species]=1;if(p.form1&&p.d1==null)p.d1=Math.min(7,p.age);if(p.form2&&p.d2==null)p.d2=Math.min(14,p.age)}return s}
 function shift(s,p,n,d,show){if(p.pers.includes(n))return false;const o=p.pers.shift();p.pers.push(n);const t=`牠變得比較${D.P[n].n}了。以前那個「${D.P[o].n}」的牠搬走了。`;log(p,d,t);if(show)s.queue.push({k:'note',p:p.id,d,t});return t}
@@ -53,7 +57,7 @@ const endPool=(s,L)=>{const q=L.filter(k=>endN(s,k)<2);return q.length?q:L};
 // 所有養過的寵物喜歡過什麼（1.6 起記在 dex.hob）
 const had=s=>{const o=s.dex.hob=s.dex.hob||{};for(const k in s.dex.wish)o[k]=1;for(const p of s.pets)for(const x of p.hob)o[x.id]=1;for(const e of s.eggs||[])for(const k of e.hob||[])o[k]=1;return o};
 function newHobby(s,p,d,show,force){const have=p.hob.map(x=>x.id).concat(force?[]:home(s).filter(x=>x!==p).flatMap(x=>x.hob.filter(o=>!o.done).map(o=>o.id))),lack=k=>D.H[k].c.filter(c=>!s.cards[c]).length,p0=Object.keys(D.H).filter(k=>!have.includes(k)),sn=had(s),p1=p0.filter(k=>!sn[k]),P=p1.length?p1:p0,mx=Math.max(0,...P.map(lack)),pool=P.filter(k=>lack(k)>=Math.min(2,mx));const n=force&&!have.includes(force)?force:pool.length?pick(endPool(s,pool),R(s,'nh')):null;if(!n)return null;p.hob.push({id:n,done:0});sn[n]=1;const t=`牠開始喜歡${D.H[n].n}。${D.H[n].w}。`;log(p,d,t);if(show)s.queue.push({k:'note',p:p.id,d,t});return t}
-function hidden(s,p,now){if(p.hidOn||p.age<1||p.rev==null)return;let c={w:0,l:0,m:0,e:0,r:0,nt:0};for(const d in p.hab)for(const k in c)c[k]+=p.hab[d][k]||0;const ok={humid:c.w>=9,monday:new Date(now).getDay()===1,magnet:c.l+c.m>=10,night:c.nt>=2,gravity:c.l>=7,clone:c.m>=7,royal:c.e>=5,cold:c.r>=3||p.gap>=2}[p.hid];if(ok){p.hidOn=p.age||1;const H=D.HID[p.hid];s.queue.push({k:'hid',p:p.id,d:p.age,n:H.n,t:H.t});log(p,p.age,`隱藏特質顯現：${H.n}。`)}}
+function hidden(s,p,now){if(p.hidOn||p.age<1||p.rev==null)return;let c={w:0,l:0,m:0,e:0,r:0,nt:0};for(const d in p.hab)for(const k in c)c[k]+=p.hab[d][k]||0;const ok={humid:c.w>=7,monday:new Date(now).getDay()===1,magnet:c.l+c.m>=7,night:c.nt>=2,gravity:c.l>=5,clone:c.m>=5,royal:c.e>=4,cold:c.r>=3||p.gap>=2}[p.hid];if(ok){p.hidOn=p.age||1;const H=D.HID[p.hid];s.queue.push({k:'hid',p:p.id,d:p.age,n:H.n,t:H.t});log(p,p.age,`隱藏特質顯現：${H.n}。`)}}
 function events(s,p,now){const td=p.age,H=hour(now),nt=H>=23||H<4;if(p.evDay!==td){const gap=p.evDay<0?0:td-p.evDay-1;p.gap=gap;p.evDay=td;p.evN=0;{const mine=s.inbox.filter(x=>x.p===p.id),keep=mine.filter(x=>!x.done&&x.d>=td-2).slice(-2);s.inbox=s.inbox.filter(x=>x.p!==p.id||keep.includes(x)||(x.done&&x.d>=td-2))}if(gap>0)push(s,p,now,true)}
  const fu=(s.fu||[]).filter(f=>f.p===p.id&&f.d<=td);if(fu.length){s.fu=s.fu.filter(f=>!fu.includes(f));for(const f of fu)add(s,p,f.k,H,0,f.w)}}
 // ---- 一天的事件排程：剛打開先 2 則，其餘平均排到 23:00，前後隨機差一點
@@ -80,7 +84,7 @@ function push(s,p,now,away,want){const H=hour(now),nt=H>=23||H<4,hob=p.hob.map(x
 function answer(s,x,o,w){const e=ev(x.i),c=e.c?e.c[o].slice(1):e[o];if(!c||x.done)return null;const p=pet(s,x.p),fill=t=>t.replace(/\{w\}/g,w||x.w||'');x.done=1;const r=p?effect(s,p,c[1]):null;answer.last=r?.card||null;if(c[2]&&p)s.fu=[...(s.fu||[]),{p:p.id,k:c[2],d:p.age+1,...(w?{w}:{})}];x.re=fill(c[0])+(r?.card?`得到「${Cards.C[r.card.id].n}」。`:r?.t?' '+r.t:'');return x.re}
 function sync(s,now){mig(s);const n=dayNum(now);if(n>s.day.n)s.day={n,c:{},last:s.day.last};else if(n<s.day.n){const back=s.day.n-n;for(const p of s.pets)if(p.at==='home')p.born-=back;s.day.n=n}
  for(const k in s.day.last)if(s.day.last[k]>now)s.day.last[k]=now;if(s.sp.until>now+6e4)s.sp.until=0;
- for(const p of home(s)){const to=Math.max(p.age,n-p.born);while(p.age<to){p.age++;step(s,p,p.age,now)}hidden(s,p,now);events(s,p,now)}
+ for(const p of home(s)){const to=Math.max(p.age,n-p.born);while(p.age<to){p.age++;step(s,p,p.age,now)}if(p.age>=END&&p.form1&&!p.form2&&p.d1<p.age)evo2(s,p,p.age,now);hidden(s,p,now);events(s,p,now)}
  plan(s,now);if(!home(s).some(p=>p.id===s.act))s.act=(home(s)[0]||{}).id||null;s.t=now;return s}
 // ---- 照顧
 function status(s,k,now){const C=D.CARE[k],c=s.day.c[k]||0;if(c>=C.cap)return{st:'full',c};const w=(s.day.last[k]||0)+C.cd*MIN-now;return w>0?{st:'cool',c,wait:Math.ceil(w/MIN)}:{st:'ok',c}}
@@ -113,14 +117,17 @@ const endN=(s,k)=>((s.dex.end||{})[k]||[]).length;
 function toy(s,p,m){const T=s.day.toy=s.day.toy||{};if(T[p.id])return{t:D.TOY[m],x:pick(D.TOYX,R(s,'tx'))};T[p.id]=1;const all=home(s).flatMap(q=>q.hob.filter(x=>!x.done).flatMap(x=>D.H[x.id].c)).filter(c=>!s.cards[c]);const lv=perk(s),out=[];for(let i=0;i<(lv>1?2:1);i++){const L=all.filter(c=>!s.cards[c]);out.push(gain(s,L.length&&(lv>0||R(s,'ty')<.5)?pick(L,R(s,'tz')):pick(Object.keys(Cards.C).filter(c=>!Cards.DREAMS.includes(c)&&!out.some(o=>o.id===c)),R(s,'tz'))))}return{t:D.TOY[m],cards:out}}
 const toyReady=(s,p)=>!(s.day.toy||{})[p.id];
 function give(s,p,c){if(!s.cards[c])return null;if(!--s.cards[c])delete s.cards[c];let t=pick(D.GIVE,R(s,'gv')),x=null;if(R(s,'gh')<.3){const hb=Object.keys(D.H).find(k=>D.H[k].c.includes(c)&&!p.hob.some(o=>o.id===k));if(hb&&p.hob.length<20)x=newHobby(s,p,p.age,0,hb)}log(p,p.age,`你塞給牠「${Cards.C[c].n}」。`);return{t,x}}
+// 餵食：c 是卡片或 'rice'。肚子鼓出形狀，隔天消失
+const foods=s=>Object.keys(s.cards).filter(c=>!needers(s,c).length);
+function feed(s,p,c){const rice=c==='rice';if(!p||(!rice&&!s.cards[c]))return null;const r=rice?null:give(s,p,c),f=rice?pick(D.RICE,R(s,'rc')):D.FEED[c];if(!rice){p.log.pop();log(p,p.age,`吃了「${Cards.C[c].n}」。`)}p.tum={c,d:p.age};return{t:f[0],b:f[1],x:r?r.x:null}}
 function effect(s,p,e){if(!e||!p)return null;if(e==='card')return{card:gain(s,pick(Object.keys(Cards.C).filter(c=>!Cards.DREAMS.includes(c)||c==='dream'),R(s,'ec')))};if(e==='scene'){const x=roam(s,p,1);return{t:`牠們現在在${Scenes.S[x].name}。`}}if(e==='經理'){p.nick='經理';return{t:'牠現在叫經理。'}}if(e==='hobby'){const t=newHobby(s,p,p.age,0);return t?{t}:null}if(R(s,'ef')<.45)return null;const t=shift(s,p,e.slice(2),p.age,0);return t?{t}:null}
 function freeze(s,p){p.at='pod';s.queue=s.queue.filter(q=>q.p!==p.id);p.word=pick(D.FREEZE,R(s,'fz'));log(p,p.age,'進入太空艙。');s.act=(home(s)[0]||{}).id||null}
 function thaw(s,p,now){if(home(s).length>=2)return false;p.at='home';p.born=dayNum(now)-p.age;p.evDay=p.age;p.evN=0;s.act=p.id;log(p,p.age,'解凍。牠問現在是哪一年。');return true}
 const cookOdds=cs=>clamp(65+cs.reduce((a,c)=>a+Cards.C[c].o*2,0),10,96);
 const title=(p,d=p.age)=>p.nick||(p.rev==null||d<p.rev?'一團東西':(p.form2&&d>=(p.d2??14)?A.FORMS2[p.form2].n:p.form1&&d>=(p.d1??7)?A.FORMS[p.form1]:'')+A.SPECIES[p.species].name);
-function cook(s,p,cs){if(p.age<6)return null;cs=cs.filter(c=>s.cards[c]).slice(0,2);const od=cookOdds(cs);for(const c of cs)if(!--s.cards[c])delete s.cards[c];const ok=R(s,'ck'+cs.join())*100<od?1:0,ids=Object.keys(Dishes.L).filter(i=>Dishes.L[i].ok===ok),got=s.dex.dish.map(d=>d.id),nw=ids.filter(i=>!got.includes(i)),id=pick(nw.length&&R(s,'cn')<.7?nw:ids,R(s,'cd')),L=Dishes.L[id],n=A.SPECIES[p.species].name,v=A.history(p,p.age),stars=ok?(od>=78?4+Math.floor(R(s,'st')*2):od>=60?3+Math.floor(R(s,'st')*3):2+Math.floor(R(s,'st')*3)):Math.floor(R(s,'st')*3);
+function cook(s,p,cs){if(p.age<END)return null;cs=cs.filter(c=>s.cards[c]).slice(0,2);const od=cookOdds(cs);for(const c of cs)if(!--s.cards[c])delete s.cards[c];const ok=R(s,'ck'+cs.join())*100<od?1:0,ids=Object.keys(Dishes.L).filter(i=>Dishes.L[i].ok===ok),got=s.dex.dish.map(d=>d.id),nw=ids.filter(i=>!got.includes(i)),id=pick(nw.length&&R(s,'cn')<.7?nw:ids,R(s,'cd')),L=Dishes.L[id],n=A.SPECIES[p.species].name,v=A.history(p,p.age),stars=ok?(od>=78?4+Math.floor(R(s,'st')*2):od>=60?3+Math.floor(R(s,'st')*3):2+Math.floor(R(s,'st')*3)):Math.floor(R(s,'st')*3);
  const w=p.hob.filter(x=>x.done).map(x=>D.H[x.id].n),nm=(cs[0]?Cards.C[cs[0]].z:p.form2?A.FORMS2[p.form2].n:A.FORMS[p.form1]||'')+L.n(n);
  const d={id,ok,sp:p.species,c:A.hue(p.col||A.SPECIES[p.species].color,p.col?0:v.tint),m:v.mods.map(x=>x[0]),n:nm,who:title(p),s:L.s+(cs[1]?`吃得出「${Cards.C[cs[1]].n}」。`:cs[0]?`調味來自「${Cards.C[cs[0]].n}」。`:''),st:stars,life:`活了 ${p.age+1} 天${w.length?`，${w.length>2?`實現過${w.slice(0,2).join('、')}等 ${w.length} 個願望`:`實現過${w.join('和')}的願望`}`:''}。最後一句話是：「${pick(D.LAST,R(s,'lw'))}」`};
  s.dex.dish.push(d);if(s.dex.dish.length>80)s.dex.dish.shift();s.pets=s.pets.filter(x=>x!==p);s.queue=s.queue.filter(q=>q.p!==p.id);s.inbox=s.inbox.filter(q=>q.p!==p.id);s.act=(home(s)[0]||{}).id||null;return d}
-return{nextEv,had,perk,toy,toyReady,missingOf,mig,answer,ev,live,open,needs,needers,fresh,hatch,sync,status,care,look,trip,ready,missing,wish,fulfil,give,effect,freeze,thaw,cook,cookOdds,title,home,pet,act,odds1,odds2,feat,dayNum,MIN,DAY}})();
+return{foods,feed,END,nextEv,had,perk,toy,toyReady,missingOf,mig,answer,ev,live,open,needs,needers,fresh,hatch,sync,status,care,look,trip,ready,missing,wish,fulfil,give,effect,freeze,thaw,cook,cookOdds,title,home,pet,act,odds1,odds2,feat,dayNum,MIN,DAY}})();
 if(typeof module!=='undefined')module.exports=Engine;
