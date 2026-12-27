@@ -32,10 +32,10 @@ function why(p,to,now){const L={w:'杯水',l:'次遠方',m:'次動一動',e:'頓
  const k=Object.keys(L).filter(k=>q[k]).sort((a,b)=>q[b]/T[b]-q[a]/T[a])[0];if(!k)return'原因不明。你不在的時候，牠自己決定的。';if(q[k]===1)return`牠似乎受到${wk}唯一那 1 ${L[k]}的影響。`;const dt=new Date((p.born+top[k].d)*DAY+new Date(now).getTimezoneOffset()*MIN+12*36e5);return`牠似乎受到${wk} ${q[k]} ${L[k]}的影響${top[k].v>1?`，尤其是星期${'日一二三四五六'[dt.getDay()]}`:''}。`}
 // ---- 每日推進。END：最終進化的內部天數（畫面上是第 5 天）
 const END=4;
-// 長零件；sure = 一定會長（最終進化當天）
-function grow(s,p,d,sure){const q=s.queue,sd=p.seed+'d'+d;
+// 自動長零件：看習慣
+function grow(s,p,d){const q=s.queue,sd=p.seed+'d'+d;
 const {q:hq}=feat(p,Math.max(0,d-2),d-1),dom=Object.keys(hq).sort((a,b)=>hq[b]/({w:4,l:3,m:3,e:2,r:1})[b]-hq[a]/({w:4,l:3,m:3,e:2,r:1})[a])[0];
-  if(sure||h(sd+'g')<(d<END?.9:.7)||(d===3&&!p.micro.length)){const used=p.micro.map(m=>A.MICRO[m.id].p),pool=Object.keys(A.MICRO).filter(k=>{const m=A.MICRO[k];return(!m.only||m.only===p.species)&&!used.includes(m.p)});
+  if(h(sd+'g')<(d<END?.9:.7)||(d===3&&!p.micro.length)){const used=p.micro.map(m=>A.MICRO[m.id].p),pool=Object.keys(A.MICRO).filter(k=>{const m=A.MICRO[k];return(!m.only||m.only===p.species)&&!used.includes(m.p)});
    if(pool.length){const sc=k=>h(sd+k)+(s.recent.includes(k)?1:0)-(hq[dom]&&D.PW[dom].includes(k)?.35:0)-(A.MICRO[k].only?.15:0);const id=pool.sort((a,b)=>sc(a)-sc(b))[0];p.micro.push({id,d});s.recent.push(id);if(s.recent.length>14)s.recent.shift();q.push({k:'grow',p:p.id,d,t:A.MICRO[id].t});log(p,d,A.MICRO[id].t)}}
   else log(p,d,'什麼都沒長。牠請你不要一直看。');
   if(h(sd+'pz')<.28){const M={w:'calm',l:'curious',m:'proud',e:'greedy',r:'lazy'},n=hq[dom]?M[dom]:'forget';shift(s,p,n,d,1)}}
@@ -48,7 +48,7 @@ function step(s,p,d,now){const sd=p.seed+'d'+d;
 function reveal(s,p,d){if(p.rev!=null)return;p.rev=d;(s.dex.sp=s.dex.sp||{})[p.species]=1;const t=D.REV[p.species];s.queue.push({k:'rev',p:p.id,d,t});log(p,d,'揭曉：牠是'+A.SPECIES[p.species].name+'。')}
 function evo1(s,p,d,now){const f=draw(odds1(s,p),h(p.seed+'d'+d+'e1'+sig(p)));p.form1=f;p.d1=d;note(s,f);s.dex.f1[f]=p.species;s.queue.push({k:'evo',n:1,p:p.id,d,t:D.F1[f],y:why(p,d-1,now)});log(p,d,'第二次進化：'+A.FORMS[f]+A.SPECIES[p.species].name+'。')}
 function evo2(s,p,d,now){const f=draw(odds2(s,p),h(p.seed+'d'+d+'e2'+sig(p)));p.form2=f;p.d2=d;note(s,f);s.dex.f2[f]=p.species;s.queue.push({k:'evo',n:2,p:p.id,d,t:D.F2[f],y:why(p,d-1,now)});log(p,d,'最終進化：'+A.FORMS2[f].n+A.SPECIES[p.species].name+'。留下一顆蛋。');
- s.eggs=[...(s.eggs||[]),{id:uid(),who:title(p,d),sp:p.species,f:f,pers:[...p.pers],hob:p.hob.map(x=>x.id),parts:p.micro.map(m=>m.id),col:p.col||A.hue(A.SPECIES[p.species].color,p.tint||0)}].slice(-12);grow(s,p,d,1)}
+ s.eggs=[...(s.eggs||[]),{id:uid(),who:title(p,d),sp:p.species,f:f,pers:[...p.pers],hob:p.hob.map(x=>x.id),parts:p.micro.map(m=>m.id),col:p.col||A.hue(A.SPECIES[p.species].color,p.tint||0)}].slice(-12)}
 // 舊存檔：14 天制 → 7 天制
 function mig(s){s.eggs=s.eggs||[];s.dex.sp=s.dex.sp||{};for(const p of s.pets){if(p.rev===undefined)p.rev=0;if(p.rev!=null)s.dex.sp[p.species]=1;if(p.form1&&p.d1==null)p.d1=Math.min(7,p.age);if(p.form2&&p.d2==null)p.d2=Math.min(14,p.age)}return s}
 function shift(s,p,n,d,show){if(p.pers.includes(n))return false;const o=p.pers.shift();p.pers.push(n);const t=`牠變得比較${D.P[n].n}了。以前那個「${D.P[o].n}」的牠搬走了。`;log(p,d,t);if(show)s.queue.push({k:'note',p:p.id,d,t});return t}
@@ -77,11 +77,21 @@ const cap=CAP[Math.min(2,L.length)];
 function extra(s,k,now){const P=s.plan;if(!P||P.n!==s.day.n||!'wlm'.includes(k)||P.x>=2||R(s,'xt')>=.4)return 0;const p=act(s);if(!p||p.rev==null)return 0;if(!drop(s,now,p))return 0;P.x++;return 1}
 const nextEv=(s,now)=>{const P=s.plan;return P&&P.q.length?Math.max(0,P.q[0]-now):null};
 const ev=i=>typeof i==='string'?D.FU[i]:D.E[i],live=i=>!!(ev(i).c||ev(i).g);
-function add(s,p,i,H,away,w){s.inbox.push({p:p.id,i,d:p.age,hh:H%12||12,away:away?1:0,done:live(i)?0:1,...(w?{w}:{})});if(s.inbox.length>14){const o=s.inbox.findIndex(x=>x.done);s.inbox.splice(o<0?0:o,1)}}
+// 會長零件的近況（頭貼會發抖）：平均 6 則一次，每隻一天最多一則；第一隻的第一則保證長（gf=2）
+function gift(s,p,i,away){if(!live(i)||away||p.rev==null)return{};if(s.total<=1&&!s.set.g1){s.set.g1=1;p.gd=p.age;return{gf:2}}if(!D.PG[i]||p.gd===p.age)return{};p.gc=(p.gc||0)+1;if(p.gc<8&&R(s,'gf')>=.14)return{};p.gc=0;p.gd=p.age;return{gf:1}}
+// 決定長哪個；同部位已經有東西就先問要不要換（x.sw）
+const OCC='牠多了一樣東西，但那個位置已經有人了。';
+function part(s,p,x,G){const M=A.MICRO,has=k=>p.micro.some(m=>m.id===k);let id=G&&!has(G[0])?G[0]:null;if(!id){const used=p.micro.map(m=>M[m.id].p),L=Object.keys(M).filter(k=>!used.includes(M[k].p)&&(!M[k].only||M[k].only===p.species)&&!s.recent.includes(k));id=pick(L,R(s,'pt'));if(!id)return null}
+ const t=G&&id===G[0]?G[1]:M[id].t,o=p.micro.find(m=>M[m.id].p===M[id].p);if(o){x.sw={n:id,o:o.id,t};return OCC}put(s,p,id,t);x.pt=id;return t}
+function put(s,p,id,t){p.micro.push({id,d:p.age});s.recent.push(id);if(s.recent.length>14)s.recent.shift();log(p,p.age,t||A.MICRO[id].t)}
+function swap(s,x,yes){const p=pet(s,x.p),w=x.sw;if(!w)return null;delete x.sw;if(!p||!yes){x.re+=pick(D.KEEP,R(s,'kp'));return x.re}p.micro=p.micro.filter(m=>A.MICRO[m.id].p!==A.MICRO[w.n].p);put(s,p,w.n,w.t);x.pt=w.n;x.re=x.re.replace(OCC,'')+(w.t||'牠換上了。');return x.re}
+function add(s,p,i,H,away,w){s.inbox.push({p:p.id,i,d:p.age,hh:H%12||12,away:away?1:0,done:live(i)?0:1,...(w?{w}:{}),...gift(s,p,i,away)});if(s.inbox.length>14){const o=s.inbox.findIndex(x=>x.done);s.inbox.splice(o<0?0:o,1)}}
 function push(s,p,now,away,want){const H=hour(now),nt=H>=23||H<4,hob=p.hob.map(x=>x.id),base=D.E.map((e,i)=>i).filter(i=>{const e=D.E[i];return!s.inbox.some(x=>x.i===i)&&(!e.p||p.pers.includes(e.p))&&(!e.h||hob.includes(e.h))&&(!e.sp||(e.sp===p.species&&p.rev!=null))&&(!e.s||e.s===s.scene)&&(!e.a||p.age>=e.a)&&(!e.n||nt)&&(away||want===undefined||live(i)===!!want)&&!(away&&live(i))});s.seen=s.seen||[];let pool=base.filter(i=>!s.seen.includes(i));if(!pool.length){s.seen=s.seen.filter(i=>!base.includes(i)).concat(s.seen.filter(i=>base.includes(i)).slice(-Math.floor(base.length/2)));pool=base.filter(i=>!s.seen.includes(i));if(!pool.length)return}
  const lg=s.lg,wt=pool.map(i=>{const e=D.E[i];return e.n?6:e.g?(e.g===lg?.5:2.2):e.sp?4:e.p||e.h||e.s?2.2:1});let r=R(s,'ev')*wt.reduce((a,b)=>a+b,0),j=0;while((r-=wt[j])>0&&j<pool.length-1)j++;const i=pool[j];if(D.E[i].g)s.lg=D.E[i].g;s.seen.push(i);p.evN=(p.evN||0)+(away?0:1);if(!away)p.evT=now;add(s,p,i,H,away)}
 // 回答近況：o = c 的序號或小遊戲的 'w'|'l'|'d'；w = 填的詞
-function answer(s,x,o,w){const e=ev(x.i),c=e.c?e.c[o].slice(1):e[o];if(!c||x.done)return null;const p=pet(s,x.p),fill=t=>t.replace(/\{w\}/g,w||x.w||'');x.done=1;const r=p?effect(s,p,c[1]):null;answer.last=r?.card||null;if(c[2]&&p)s.fu=[...(s.fu||[]),{p:p.id,k:c[2],d:p.age+1,...(w?{w}:{})}];x.re=fill(c[0])+(r?.card?`得到「${Cards.C[r.card.id].n}」。`:r?.t?' '+r.t:'');return x.re}
+function answer(s,x,o,w){const e=ev(x.i),c=e.c?e.c[o].slice(1):e[o];if(!c||x.done)return null;const p=pet(s,x.p),fill=t=>t.replace(/\{w\}/g,w||x.w||'');x.done=1;const G=x.gf&&p?(D.PG[x.i]||{})[o]:null,m=G||(x.gf>1&&p)?part(s,p,x,G):null,own=['經理','scene'].includes(c[1]);let r=p&&(m==null||own)?effect(s,p,x.gf&&!own?'card':c[1]):null;
+ if(p&&!r&&m==null&&R(s,'fx')<.6){const k=pick(Object.keys(D.FX),R(s,'fk'));p.fx={k,d:p.age,v:60+Math.floor(R(s,'fv')*240)};x.fx=k;r={t:pick(D.FX[k],R(s,'ft'))}}
+ answer.last=r?.card||null;if(c[2]&&p)s.fu=[...(s.fu||[]),{p:p.id,k:c[2],d:p.age+1,...(w?{w}:{})}];x.re=fill(m!=null&&!x.sw&&G?.[2]&&x.pt===G[0]?G[2]:c[0])+(m!=null?m:'')+(r?.card?`得到「${Cards.C[r.card.id].n}」。`:r?.t||'');return x.re}
 function sync(s,now){mig(s);const n=dayNum(now);if(n>s.day.n)s.day={n,c:{},last:s.day.last};else if(n<s.day.n){const back=s.day.n-n;for(const p of s.pets)if(p.at==='home')p.born-=back;s.day.n=n}
  for(const k in s.day.last)if(s.day.last[k]>now)s.day.last[k]=now;if(s.sp.until>now+6e4)s.sp.until=0;
  for(const p of home(s)){const to=Math.max(p.age,n-p.born);while(p.age<to){p.age++;step(s,p,p.age,now)}if(p.age>=END&&p.form1&&!p.form2&&p.d1<p.age)evo2(s,p,p.age,now);hidden(s,p,now);events(s,p,now)}
@@ -129,5 +139,5 @@ function cook(s,p,cs){if(p.age<END)return null;cs=cs.filter(c=>s.cards[c]).slice
  const w=p.hob.filter(x=>x.done).map(x=>D.H[x.id].n),nm=(cs[0]?Cards.C[cs[0]].z:p.form2?A.FORMS2[p.form2].n:A.FORMS[p.form1]||'')+L.n(n);
  const d={id,ok,sp:p.species,c:A.hue(p.col||A.SPECIES[p.species].color,p.col?0:v.tint),m:v.mods.map(x=>x[0]),n:nm,who:title(p),s:L.s+(cs[1]?`吃得出「${Cards.C[cs[1]].n}」。`:cs[0]?`調味來自「${Cards.C[cs[0]].n}」。`:''),st:stars,life:`活了 ${p.age+1} 天${w.length?`，${w.length>2?`實現過${w.slice(0,2).join('、')}等 ${w.length} 個願望`:`實現過${w.join('和')}的願望`}`:''}。最後一句話是：「${pick(D.LAST,R(s,'lw'))}」`};
  s.dex.dish.push(d);if(s.dex.dish.length>80)s.dex.dish.shift();s.pets=s.pets.filter(x=>x!==p);s.queue=s.queue.filter(q=>q.p!==p.id);s.inbox=s.inbox.filter(q=>q.p!==p.id);s.act=(home(s)[0]||{}).id||null;return d}
-return{foods,feed,END,nextEv,had,perk,toy,toyReady,missingOf,mig,answer,ev,live,open,needs,needers,fresh,hatch,sync,status,care,look,trip,ready,missing,wish,fulfil,give,effect,freeze,thaw,cook,cookOdds,title,home,pet,act,odds1,odds2,feat,dayNum,MIN,DAY}})();
+return{swap,foods,feed,END,nextEv,had,perk,toy,toyReady,missingOf,mig,answer,ev,live,open,needs,needers,fresh,hatch,sync,status,care,look,trip,ready,missing,wish,fulfil,give,effect,freeze,thaw,cook,cookOdds,title,home,pet,act,odds1,odds2,feat,dayNum,MIN,DAY}})();
 if(typeof module!=='undefined')module.exports=Engine;

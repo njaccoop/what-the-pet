@@ -63,9 +63,10 @@ async function stats(db,q){const N=Math.max(7,Math.min(90,+q.get('days')||30)),t
   P(`SELECT ${js('m')} k,v,COUNT(*) c,COUNT(DISTINCT a) u FROM ev WHERE d>=? AND n='error' GROUP BY 1,2 ORDER BY c DESC LIMIT 10`,from),
   P('SELECT (SELECT MAX(n) FROM birth) b,(SELECT MAX(n) FROM dish) d,(SELECT COUNT(*) FROM u) u,(SELECT COUNT(*) FROM ev) e'),
   P(`SELECT COUNT(DISTINCT a) c FROM ev WHERE d>=? AND n='news'`,from),
-  P(`SELECT ${js('k')} k,COUNT(*) c,SUM(${js('ok')}=1) y FROM ev WHERE d>=? AND n='share' GROUP BY 1 ORDER BY c DESC`,from)
+  P(`SELECT ${js('k')} k,COUNT(*) c,SUM(${js('ok')}=1) y FROM ev WHERE d>=? AND n='share' GROUP BY 1 ORDER BY c DESC`,from),
+  P(`SELECT ${js('g')} g,SUM(CASE WHEN n='seen' THEN ${js('n')} ELSE 0 END) c,SUM(n='news') y FROM ev WHERE d>=? AND n IN('seen','news') AND ${js('g')} IS NOT NULL GROUP BY 1 ORDER BY 1`,from)
  ]),r=R.map(x=>x.results);
- return J({from,today,days:r[0],neu:r[1],fun:r[2][0],ret:[1,3,7,14].map((n,i)=>({n,...r[3+i][0]})),star:r[7][0].c,wau:r[8][0].c,src:r[9],dev:r[10],wish:r[11],care:r[12],look:r[13][0],hint:r[14],pets:r[15][0],end:r[16],rem:r[17],err:r[18],all:r[19][0],news:r[20][0].c,share:r[21]})}
+ return J({from,today,days:r[0],neu:r[1],fun:r[2][0],ret:[1,3,7,14].map((n,i)=>({n,...r[3+i][0]})),star:r[7][0].c,wau:r[8][0].c,src:r[9],dev:r[10],wish:r[11],care:r[12],look:r[13][0],hint:r[14],pets:r[15][0],end:r[16],rem:r[17],err:r[18],all:r[19][0],news:r[20][0].c,share:r[21],ans:r[22]})}
 async function csv(db){const{results}=await db.prepare('SELECT ev.d,ev.ts,ev.a,ev.n,ev.v,ev.p,u.dev,u.src,u.d first,u.old FROM ev LEFT JOIN u ON u.a=ev.a ORDER BY ev.id DESC LIMIT 20000').all();
  // 開頭是 = + - @ 的字串加上單引號，避免試算表當成公式執行
  const q=x=>{let s=String(x??'');if(/^[=+\-@\t]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};

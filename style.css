@@ -166,3 +166,9 @@ html{font-size:clamp(16px,min(calc(var(--vh)*2.7),1.7vw),25px)}
 @media(max-height:640px){#tray{padding:.3rem .5rem;gap:.2rem}.tt button{min-height:1.75rem}.tg svg{flex-basis:2.3rem}.tg button{font-size:.75rem;gap:.1rem}}
 @media(min-width:800px) and (min-height:481px) and (min-aspect-ratio:115/100){#tray{padding:1rem .9rem 4rem;gap:.8rem}.tt b{font-size:1.25rem}.tg{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;max-height:30rem}.tg svg{flex-basis:7rem;max-width:9rem}.tg button{font-size:1.05rem}}
 @media(prefers-reduced-motion:reduce){.bub,.bub.yes,#tray,.cl1,.cl2,.cl3,.bub.fold{animation:none!important}}
+
+/* 1.15 近況的立即回饋 */
+.av.hid{animation:hid .9s infinite}@keyframes hid{0%,55%,100%{transform:none}62%,76%,90%{transform:translateX(-3px) rotate(-5deg)}69%,83%{transform:translateX(3px) rotate(5deg)}}
+.gp{display:block;width:9rem;height:9rem;margin:.5rem auto 0}.gp.grown{animation:grown .7s cubic-bezier(.3,1.5,.5,1)}@keyframes grown{0%{transform:scale(.5)}35%{transform:scale(1.12) rotate(-6deg)}60%{transform:rotate(6deg)}}
+.swp{margin-top:.5rem}.swp button{flex:1 1 0;flex-direction:column;gap:.25rem;padding:.5rem}.swp .gp{width:100%;max-width:7.5rem;height:auto;margin:0}
+@media(prefers-reduced-motion:reduce){.av.hid,.gp.grown{animation:none}}
