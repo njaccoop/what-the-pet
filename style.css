@@ -126,7 +126,7 @@ html{font-size:clamp(16px,min(calc(var(--vh)*2.7),1.7vw),25px)}
 .wish .tot{grid-column:1/-1}.no{font-weight:700}.no:empty{display:none}
 
 /* 1.10.1 */
-.nh{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem}.nt{height:2.5rem;flex:none;overflow:visible;margin:-.35rem 0 -.35rem -.35rem}
+.nh{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem}.nt{overflow:visible}
 #page .hi{display:flex;align-items:center;gap:.35rem}.hi button{position:relative;min-height:0;width:1.7rem;height:1.7rem;padding:0;border-radius:50%;font-size:1rem;font-weight:900;line-height:1}.hi button::after{content:'';position:absolute;inset:-.65rem}
 .ul{margin:.25rem 0 0;padding-left:1.25rem}.ul li{margin-top:.15rem}
 
@@ -172,3 +172,8 @@ html{font-size:clamp(16px,min(calc(var(--vh)*2.7),1.7vw),25px)}
 .gp{display:block;width:9rem;height:9rem;margin:.5rem auto 0}.gp.grown{animation:grown .7s cubic-bezier(.3,1.5,.5,1)}@keyframes grown{0%{transform:scale(.5)}35%{transform:scale(1.12) rotate(-6deg)}60%{transform:rotate(6deg)}}
 .swp{margin-top:.5rem}.swp button{flex:1 1 0;flex-direction:column;gap:.25rem;padding:.5rem}.swp .gp{width:100%;max-width:7.5rem;height:auto;margin:0}
 @media(prefers-reduced-motion:reduce){.av.hid,.gp.grown{animation:none}}
+
+/* 1.16.1 編號在圖的右上角、今天限定在左下角；名字和型態同一排 */
+.pc .im{position:relative}.pc .im .nt{position:absolute;right:.5rem;top:.5rem;margin:0;z-index:1;max-width:none}.fxl{position:absolute;left:.5rem;bottom:.5rem;z-index:1;padding:.1rem .55rem;border:.1875rem solid var(--ink);border-radius:.5rem;background:#fff;color:var(--ink);font-size:.8125rem;font-weight:900}
+.nh{align-items:baseline;gap:0 .5rem}.nh span{overflow-wrap:anywhere}.nh small{font-size:.95rem;font-weight:700;color:#5d554b}.bay .im .nt>path{stroke:#cfd6ff}
+.pc .im{padding-top:1.5rem}.pc .im:has(.fxl){padding-bottom:1.75rem}.pc .im>svg:not(.nt){max-width:13rem;overflow:visible;display:block}.pc .im .nt{right:.375rem;top:.375rem;height:2.125rem;width:auto!important}
